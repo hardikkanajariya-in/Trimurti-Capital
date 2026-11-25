@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Trimurti Capital Broking LLP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="aboutus">
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <div id="riskPopup" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="riskTitle">
+    <div class="bg-white max-w-lg w-full rounded-2xl border border-zinc-200 p-7 space-y-4 shadow-2xl">
+      <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-purple-accent">
+        <span class="star-4pt w-3 h-3"></span> SEBI Mandatory Disclosure
+      </div>
+      <h3 id="riskTitle" class="font-serif-editorial text-2xl text-zinc-950">Risk Disclosures on Derivatives</h3>
+      <p class="text-sm text-zinc-600 leading-relaxed">9 out of 10 individual traders in equity Futures and Options Segment incurred net losses (SEBI study).</p>
+      <div class="flex flex-wrap justify-end gap-2.5 pt-2">
+        <button type="button" data-dismiss-risk-today class="btn-outline-editorial text-xs py-2 px-4">Don't show today</button>
+        <button type="button" data-close-risk class="btn-black text-xs py-2 px-5">I Understand →</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="Index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/icons/trimurti-logo.svg" alt="Trimurti Capital Broking LLP" class="h-9 w-auto" />
+      </a>
+      <nav class="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
+        <a href="Index.html" class="nav-link">Home</a>
+        <a href="AboutUs.html" class="nav-link">About Us</a>
+        <a href="AMC.html" class="nav-link">Mutual Funds</a>
+        <a href="Calculators.html" class="nav-link">Calculators</a>
+        <a href="Downloads.html" class="nav-link">Downloads</a>
+        <a href="FAQs.html" class="nav-link">FAQs</a>
+        <div class="relative">
+          <button type="button" id="resourcesDropdownBtn" class="nav-link inline-flex items-center gap-1" aria-expanded="false">Governance <span class="text-[10px]">▼</span></button>
+          <div id="resourcesDropdownMenu" class="hidden absolute right-0 mt-3 w-48 bg-white border border-zinc-200 rounded-xl shadow-lg py-2 z-50">
+            <a href="Investor_Charter.html" class="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-zinc-950">Investor Charter</a>
+            <a href="KMP.html" class="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-zinc-950">Key Management (KMP)</a>
+          </div>
+        </div>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <a href="https://trade.trimurticapital.in:3000/#!" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-outline-editorial text-xs py-2 px-4">Login</a>
+        <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="btn-black text-xs py-2 px-4">Open Demat</a>
+        <button type="button" id="mobileMenuToggle" class="lg:hidden p-2 rounded-lg border border-zinc-200 text-zinc-800" aria-label="Toggle Menu" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="hidden lg:hidden border-t border-zinc-200 bg-white px-4 py-4 space-y-2">
+      <a href="Index.html" class="block py-2 text-sm text-zinc-700">Home</a>
+      <a href="AboutUs.html" class="block py-2 text-sm font-medium text-zinc-900">About Us</a>
+      <a href="AMC.html" class="block py-2 text-sm text-zinc-700">Mutual Funds</a>
+      <a href="Calculators.html" class="block py-2 text-sm text-zinc-700">Calculators</a>
+      <a href="Downloads.html" class="block py-2 text-sm text-zinc-700">Downloads</a>
+      <a href="FAQs.html" class="block py-2 text-sm text-zinc-700">FAQs</a>
+      <a href="Investor_Charter.html" class="block py-2 text-sm text-zinc-700">Investor Charter</a>
+      <a href="KMP.html" class="block py-2 text-sm text-zinc-700">KMP</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Editorial Story Hero -->
+    <section class="bg-grid-pattern py-16 lg:py-24 border-b border-zinc-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6" data-reveal="fade-up">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-purple-accent">
+              <span class="star-4pt w-3 h-3"></span> About Trimurti Capital Broking LLP
+            </div>
+            <h1 class="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl text-zinc-950">
+              Built on <span class="text-purple-accent">trust</span>, compliance, and disciplined broking.
+            </h1>
+            <p class="text-base text-zinc-600 max-w-2xl leading-relaxed">
+              Trimurti Capital Broking LLP is a SEBI-registered stock broker (INZ000312953) serving investors and active traders across Vadodara and Khamgaon with transparent execution on NSE and BSE.
+            </p>
+            <div class="grid grid-cols-3 gap-6 pt-4 border-t border-zinc-200 max-w-lg tabular-nums">
+              <div>
+                <div class="font-serif-editorial text-2xl text-zinc-950">INZ000312953</div>
+                <div class="text-xs text-zinc-500 mt-0.5">SEBI Registration</div>
+              </div>
+              <div>
+                <div class="font-serif-editorial text-2xl text-zinc-950">90322</div>
+                <div class="text-xs text-zinc-500 mt-0.5">NSE Member Code</div>
+              </div>
+              <div>
+                <div class="font-serif-editorial text-2xl text-zinc-950">6849</div>
+                <div class="text-xs text-zinc-500 mt-0.5">BSE Member Code</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5" data-reveal="scale-in" data-delay="120">
+            <div class="rounded-2xl border border-zinc-200 overflow-hidden bg-white p-2 shadow-sm">
+              <img src="assets/images/about-editorial.jpg" alt="Trimurti Capital Broking LLP architectural headquarters" class="w-full h-80 lg:h-[420px] object-cover rounded-xl" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Principles Section -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5" data-reveal="fade-up">
+            <h2 class="font-serif-editorial text-3xl sm:text-4xl text-zinc-950">
+              Personalised guidance meets <span class="text-purple-accent">modern execution</span>.
+            </h2>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5" data-reveal="fade-up" data-delay="100">
+            <div class="editorial-card p-6 space-y-2">
+              <div class="text-xs font-semibold uppercase tracking-wider text-purple-accent">01 / Transparency</div>
+              <h3 class="font-semibold text-base text-zinc-950">Clear Fee Structure</h3>
+              <p class="text-sm text-zinc-600">Straightforward brokerage plans from ₹0 Basic Investor to ₹299/mo Active Trader and ₹999/mo Professional.</p>
+            </div>
+            <div class="editorial-card p-6 space-y-2">
+              <div class="text-xs font-semibold uppercase tracking-wider text-purple-accent">02 / Multi-Segment</div>
+              <h3 class="font-semibold text-base text-zinc-950">NSE &amp; BSE Access</h3>
+              <p class="text-sm text-zinc-600">Seamless participation across Equities, Futures &amp; Options, IPOs, and Mutual Funds.</p>
+            </div>
+            <div class="editorial-card p-6 space-y-2">
+              <div class="text-xs font-semibold uppercase tracking-wider text-purple-accent">03 / Regional Roots</div>
+              <h3 class="font-semibold text-base text-zinc-950">Vadodara &amp; Khamgaon</h3>
+              <p class="text-sm text-zinc-600">Accessible relationship support backed by digital web and desktop trading terminals.</p>
+            </div>
+            <div class="editorial-card p-6 space-y-2">
+              <div class="text-xs font-semibold uppercase tracking-wider text-purple-accent">04 / Governance</div>
+              <h3 class="font-semibold text-base text-zinc-950">Investor-First Charter</h3>
+              <p class="text-sm text-zinc-600">Strict adherence to SEBI Investor Charter standards and transparent grievance redressal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark CTA Band -->
+    <section class="dark-section py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8" data-reveal="fade-up">
+        <div class="space-y-3 max-w-xl">
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl text-white">Ready to begin with Trimurti Capital?</h2>
+          <p class="text-sm text-zinc-400">Open your Demat account online or review our Key Management Personnel and Investor Charter.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="btn-white text-xs">Open Demat Account →</a>
+          <a href="KMP.html" class="btn-outline-dark text-xs">Meet Key Management</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer pt-16 pb-10 border-t border-zinc-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-zinc-800/80">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-purple-soft">
+            <span class="star-4pt w-3 h-3"></span> Trimurti Capital Broking LLP
+          </div>
+          <p class="text-sm text-zinc-400 max-w-md">
+            SEBI Registered Stock Broker • Disciplined equities, derivatives, and mutual fund execution across NSE &amp; BSE.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://trade.trimurticapital.in:3000/#!" target="_blank" rel="noopener noreferrer" class="btn-outline-dark text-xs py-2.5 px-5">Client Login</a>
+          <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="btn-white text-xs py-2.5 px-5">Open Demat →</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-12 gap-8 py-12 border-b border-zinc-800/80 text-xs">
+        <div class="md:col-span-2 space-y-3">
+          <div class="font-semibold text-white uppercase tracking-wider text-[11px]">Platforms</div>
+          <div class="flex flex-col gap-2.5">
+            <a href="https://trade.trimurticapital.in:3000/#!" target="_blank" rel="noopener noreferrer" class="footer-link">Web Terminal</a>
+            <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="footer-link">Open Demat</a>
+            <a href="Downloads.html" class="footer-link">NEST Trader</a>
+          </div>
+        </div>
+        <div class="md:col-span-3 space-y-3">
+          <div class="font-semibold text-white uppercase tracking-wider text-[11px]">Investments</div>
+          <div class="flex flex-col gap-2.5">
+            <a href="AMC.html" class="footer-link">Mutual Funds Explorer</a>
+            <a href="Calculators.html" class="footer-link">SIP &amp; Lump Sum Calculators</a>
+            <a href="FAQs.html" class="footer-link">FAQs &amp; Support</a>
+          </div>
+        </div>
+        <div class="md:col-span-3 space-y-3">
+          <div class="font-semibold text-white uppercase tracking-wider text-[11px]">Company</div>
+          <div class="flex flex-col gap-2.5">
+            <a href="AboutUs.html" class="footer-link">About Us</a>
+            <a href="KMP.html" class="footer-link">Key Management Personnel</a>
+            <a href="Investor_Charter.html" class="footer-link">Investor Charter</a>
+          </div>
+        </div>
+        <div class="col-span-2 md:col-span-4">
+          <div class="rounded-2xl border border-zinc-800 bg-[#141419]/80 p-5 space-y-2.5">
+            <div class="font-semibold text-white uppercase tracking-wider text-[11px]">Regulatory &amp; Compliance</div>
+            <p class="text-zinc-400 tabular-nums">SEBI Reg: INZ000312953 • NSE: 90322 • BSE: 6849</p>
+            <p class="text-zinc-500">Offices: Vadodara &amp; Khamgaon</p>
+            <a href="#risk" data-open-risk class="inline-flex items-center gap-1.5 text-purple-soft underline underline-offset-4 hover:text-white pt-1">Risk Disclosure on Derivatives →</a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-12 pb-4 overflow-hidden" data-reveal="fade-up">
+        <div class="giant-footer-wordmark text-center">TRIMURTI</div>
+        <div class="mt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-zinc-500">
+          <span>© 2026 Trimurti Capital Broking LLP. All rights reserved.</span>
+          <span>Vadodara &amp; Khamgaon, India</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
