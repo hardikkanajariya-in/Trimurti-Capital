@@ -154,11 +154,33 @@
      4. Risk Disclosure Modal (SEBI Mandatory)
   --------------------------------------------------------- */
   const riskPopup = document.getElementById('riskPopup');
+  const getTodayKey = () => {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  };
+
+  const isRiskDismissedToday = () => {
+    const today = getTodayKey();
+    try {
+      if (localStorage.getItem('dontShowRiskPopup') === today) return true;
+    } catch { /* ignore storage restrictions */ }
+    return document.cookie.split(';').some((c) => c.trim() === `dontShowRiskPopup=${today}`);
+  };
+
   const showRisk = () => riskPopup?.classList.add('show');
   const closeRisk = () => riskPopup?.classList.remove('show');
   const dismissToday = () => {
-    sessionStorage.setItem('hidePopup', 'true');
-    localStorage.setItem('dontShowRiskPopup', new Date().toDateString());
+    const today = getTodayKey();
+    try {
+      localStorage.setItem('dontShowRiskPopup', today);
+      sessionStorage.setItem('hidePopup', 'true');
+    } catch { /* ignore storage restrictions */ }
+    const endOfDay = new Date();
+    endOfDay.setHours(23, 59, 59, 999);
+    document.cookie = `dontShowRiskPopup=${today}; expires=${endOfDay.toUTCString()}; path=/; SameSite=Lax`;
     closeRisk();
   };
 
@@ -171,15 +193,19 @@
   document.querySelectorAll('[data-close-risk]').forEach((el) => el.addEventListener('click', closeRisk));
   document.querySelectorAll('[data-dismiss-risk-today]').forEach((el) => el.addEventListener('click', dismissToday));
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeRisk();
+      document.getElementById('fundModal')?.classList.remove('show');
+      document.getElementById('riskQuiz')?.classList.remove('show');
+    }
+  });
+
   if (riskPopup) {
     riskPopup.addEventListener('click', (e) => {
       if (e.target === riskPopup) closeRisk();
     });
-    if (
-      document.body.dataset.page === 'home' &&
-      !sessionStorage.getItem('hidePopup') &&
-      localStorage.getItem('dontShowRiskPopup') !== new Date().toDateString()
-    ) {
+    if (document.body.dataset.page === 'home' && !isRiskDismissedToday()) {
       setTimeout(showRisk, 450);
     }
   }
