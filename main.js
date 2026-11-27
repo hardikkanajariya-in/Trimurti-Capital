@@ -229,7 +229,7 @@
     }
     if (status) {
       status.textContent = 'Redirecting you to Trimurti Demat onboarding...';
-      status.className = 'text-xs text-purple-accent font-medium mt-2';
+      status.className = 'text-xs text-red-accent font-medium mt-2';
     }
     window.open('https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/', '_blank', 'noopener,noreferrer');
   });
@@ -242,7 +242,7 @@
     if (!name) return;
     if (status) {
       status.textContent = `Thank you, ${name}. Your inquiry has been received by Trimurti Capital Broking LLP.`;
-      status.className = 'text-sm font-medium text-purple-accent mt-3';
+      status.className = 'text-sm font-medium text-red-accent mt-3';
     }
     contactForm.reset();
   });
@@ -385,8 +385,8 @@
             datasets: [{
               label: 'Portfolio Value (₹)',
               data: vals,
-              borderColor: '#7c3aed',
-              backgroundColor: 'rgba(124, 58, 237, 0.1)',
+              borderColor: '#e40746',
+              backgroundColor: 'rgba(228, 7, 70, 0.1)',
               tension: 0.35,
               fill: true,
               borderWidth: 2.5,
@@ -517,9 +517,9 @@
           <td><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-zinc-100 text-zinc-700">${f.category}</span></td>
           <td class="font-medium tabular-nums">₹ ${f.nav.toFixed(2)}</td>
           <td class="text-zinc-600 tabular-nums">${f.navDate}</td>
-          <td class="font-medium text-purple-accent tabular-nums">${f.returns['1Y'].toFixed(2)}%</td>
-          <td class="font-medium text-purple-accent tabular-nums">${f.returns['3Y'].toFixed(2)}%</td>
-          <td class="font-medium text-purple-accent tabular-nums">${f.returns['5Y'].toFixed(2)}%</td>
+          <td class="font-medium text-red-accent tabular-nums">${f.returns['1Y'].toFixed(2)}%</td>
+          <td class="font-medium text-red-accent tabular-nums">${f.returns['3Y'].toFixed(2)}%</td>
+          <td class="font-medium text-red-accent tabular-nums">${f.returns['5Y'].toFixed(2)}%</td>
         </tr>`).join('');
 
       tbody.querySelectorAll('tr[data-code]').forEach((row) => row.addEventListener('click', () => {

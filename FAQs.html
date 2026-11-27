@@ -16,10 +16,10 @@
 
   <div id="riskPopup" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="riskTitle">
     <div class="bg-white max-w-lg w-full rounded-2xl border border-zinc-200 p-7 space-y-4 shadow-2xl">
-      <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-purple-accent">
+      <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-accent">
         <span class="star-4pt w-3 h-3"></span> SEBI Mandatory Disclosure
       </div>
-      <h3 id="riskTitle" class="font-serif-editorial text-2xl text-zinc-950">Risk Disclosures on Derivatives</h3>
+      <h3 id="riskTitle" class="font-serif-editorial text-2xl text-[#0e364a]">Risk Disclosures on Derivatives</h3>
       <p class="text-sm text-zinc-600 leading-relaxed">9 out of 10 individual traders in equity Futures and Options Segment incurred net losses (SEBI study).</p>
       <div class="flex flex-wrap justify-end gap-2.5 pt-2">
         <button type="button" data-dismiss-risk-today class="btn-outline-editorial text-xs py-2 px-4">Don't show today</button>
@@ -31,7 +31,7 @@
   <header class="site-header">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="Index.html" class="flex items-center gap-2.5 shrink-0">
-        <img src="assets/images/trimurti-logo.jpg" alt="Trimurti Capital Broking Private Limited" class="h-10 sm:h-11 w-auto object-contain" />
+        <img src="assets/images/trimurti-logo.png" alt="Trimurti Capital Broking Private Limited" class="h-10 sm:h-11 w-auto object-contain" />
       </a>
       <nav class="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
         <a href="Index.html" class="nav-link">Home</a>
@@ -43,8 +43,8 @@
         <div class="relative">
           <button type="button" id="resourcesDropdownBtn" class="nav-link inline-flex items-center gap-1" aria-expanded="false">Governance <span class="text-[10px]">▼</span></button>
           <div id="resourcesDropdownMenu" class="hidden absolute right-0 mt-3 w-48 bg-white border border-zinc-200 rounded-xl shadow-lg py-2 z-50">
-            <a href="Investor_Charter.html" class="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-zinc-950">Investor Charter</a>
-            <a href="KMP.html" class="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-zinc-950">Key Management (KMP)</a>
+            <a href="Investor_Charter.html" class="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-[#0e364a]">Investor Charter</a>
+            <a href="KMP.html" class="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-[#0e364a]">Key Management (KMP)</a>
           </div>
         </div>
       </nav>
@@ -72,11 +72,11 @@
     <section class="bg-grid-pattern py-14 lg:py-20 border-b border-zinc-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl space-y-4" data-reveal="fade-up">
-          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-purple-accent">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-accent">
             <span class="star-4pt w-3 h-3"></span> Help &amp; Support
           </div>
-          <h1 class="font-serif-editorial text-4xl sm:text-5xl text-zinc-950">
-            Frequently asked <span class="text-purple-accent">questions</span>.
+          <h1 class="font-serif-editorial text-4xl sm:text-5xl text-[#0e364a]">
+            Frequently asked <span class="text-red-accent">questions</span>.
           </h1>
           <p class="text-sm sm:text-base text-zinc-600">
             Answers on Demat account opening, trading segments, brokerage plans, and compliance.
@@ -88,7 +88,7 @@
     <section class="py-12 lg:py-16 bg-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6" data-reveal="fade-up">
         <div class="space-y-4">
-          <input id="faqSearch" type="text" placeholder="Search FAQs by keyword..." class="w-full px-5 py-3 rounded-full border border-zinc-300 text-sm focus:border-purple-600 outline-none" />
+          <input id="faqSearch" type="text" placeholder="Search FAQs by keyword..." class="w-full px-5 py-3 rounded-full border border-zinc-300 text-sm focus:border-[#e40746] outline-none" />
           <div class="flex flex-wrap gap-2">
             <button type="button" data-faq-cat="all" class="pill-tab active">All</button>
             <button type="button" data-faq-cat="account" class="pill-tab">Account Opening</button>
@@ -100,7 +100,7 @@
         <div id="faqContainer" class="space-y-3">
           <section class="faq-section space-y-3" data-category="account">
             <div class="faq-item">
-              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-zinc-950 flex justify-between items-center gap-4" aria-expanded="false">
+              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-[#0e364a] flex justify-between items-center gap-4" aria-expanded="false">
                 <span>What documents are required to open a Demat account?</span>
                 <span class="faq-chevron text-xs text-zinc-500">▼</span>
               </button>
@@ -112,7 +112,7 @@
 
           <section class="faq-section space-y-3" data-category="trading">
             <div class="faq-item">
-              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-zinc-950 flex justify-between items-center gap-4" aria-expanded="false">
+              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-[#0e364a] flex justify-between items-center gap-4" aria-expanded="false">
                 <span>Which exchanges and segments can I trade on?</span>
                 <span class="faq-chevron text-xs text-zinc-500">▼</span>
               </button>
@@ -121,7 +121,7 @@
               </div>
             </div>
             <div class="faq-item">
-              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-zinc-950 flex justify-between items-center gap-4" aria-expanded="false">
+              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-[#0e364a] flex justify-between items-center gap-4" aria-expanded="false">
                 <span>How do I access the Web Terminal or NEST Trader?</span>
                 <span class="faq-chevron text-xs text-zinc-500">▼</span>
               </button>
@@ -133,7 +133,7 @@
 
           <section class="faq-section space-y-3" data-category="charges">
             <div class="faq-item">
-              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-zinc-950 flex justify-between items-center gap-4" aria-expanded="false">
+              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-[#0e364a] flex justify-between items-center gap-4" aria-expanded="false">
                 <span>What are the brokerage plans available?</span>
                 <span class="faq-chevron text-xs text-zinc-500">▼</span>
               </button>
@@ -151,11 +151,11 @@
     </section>
   </main>
 
-  <footer class="site-footer pt-16 pb-10 border-t border-zinc-800">
+  <footer class="site-footer pt-16 pb-10 border-t border-[#1b506b]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-zinc-800/80">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-[#1b506b]/80">
         <div class="space-y-2">
-          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-purple-soft">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-soft">
             <span class="star-4pt w-3 h-3"></span> Trimurti Capital Broking LLP
           </div>
           <p class="text-sm text-zinc-400 max-w-md">
@@ -167,7 +167,7 @@
           <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="btn-white text-xs py-2.5 px-5">Open Demat →</a>
         </div>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-12 gap-8 py-12 border-b border-zinc-800/80 text-xs">
+      <div class="grid grid-cols-2 md:grid-cols-12 gap-8 py-12 border-b border-[#1b506b]/80 text-xs">
         <div class="md:col-span-2 space-y-3">
           <div class="font-semibold text-white uppercase tracking-wider text-[11px]">Platforms</div>
           <div class="flex flex-col gap-2.5">
@@ -193,11 +193,11 @@
           </div>
         </div>
         <div class="col-span-2 md:col-span-4">
-          <div class="rounded-2xl border border-zinc-800 bg-[#141419]/80 p-5 space-y-2.5">
+          <div class="rounded-2xl border border-[#1b506b] bg-[#092432]/80 p-5 space-y-2.5">
             <div class="font-semibold text-white uppercase tracking-wider text-[11px]">Regulatory &amp; Compliance</div>
             <p class="text-zinc-400 tabular-nums">SEBI Reg: INZ000312953 • NSE: 90322 • BSE: 6849</p>
             <p class="text-zinc-500">Offices: Vadodara &amp; Khamgaon</p>
-            <a href="#risk" data-open-risk class="inline-flex items-center gap-1.5 text-purple-soft underline underline-offset-4 hover:text-white pt-1">Risk Disclosure on Derivatives →</a>
+            <a href="#risk" data-open-risk class="inline-flex items-center gap-1.5 text-red-soft underline underline-offset-4 hover:text-white pt-1">Risk Disclosure on Derivatives →</a>
           </div>
         </div>
       </div>
