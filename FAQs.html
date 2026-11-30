@@ -15,20 +15,6 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <button id="backToTop" class="back-to-top" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 
-  <div id="riskPopup" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="riskTitle">
-    <div class="bg-white max-w-lg w-full rounded-2xl border border-zinc-200 p-7 space-y-4 shadow-2xl">
-      <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-accent">
-        <span class="star-4pt w-3 h-3" aria-hidden="true"></span> SEBI Mandatory Disclosure
-      </div>
-      <h2 id="riskTitle" class="font-serif-editorial text-2xl text-[#0e364a]">Risk Disclosures on Derivatives</h2>
-      <p class="text-sm text-zinc-600 leading-relaxed">9 out of 10 individual traders in equity Futures and Options Segment incurred net losses (SEBI study).</p>
-      <div class="flex flex-wrap justify-end gap-2.5 pt-2">
-        <button type="button" data-dismiss-risk-today class="btn-outline-editorial text-xs py-2 px-4">Don't show today</button>
-        <button type="button" data-close-risk class="btn-black text-xs py-2 px-5">I Understand →</button>
-      </div>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="Index.html" class="flex items-center gap-2.5 shrink-0">
@@ -202,20 +188,34 @@
           <div class="rounded-2xl border border-[#1b506b] bg-[#092432]/80 p-5 space-y-2.5">
             <div class="font-semibold text-white uppercase tracking-wider text-[11px]">Regulatory &amp; Compliance</div>
             <p class="text-zinc-400 tabular-nums">SEBI Reg: INZ000312953 • NSE: 90322 • BSE: 6849</p>
-            <p class="text-zinc-500">Offices: Vadodara &amp; Khamgaon</p>
+            <p class="text-zinc-300">Offices: Vadodara &amp; Khamgaon</p>
             <a href="#risk" data-open-risk class="inline-flex items-center gap-1.5 text-red-soft underline underline-offset-4 hover:text-white pt-1">Risk Disclosure on Derivatives →</a>
           </div>
         </div>
       </div>
       <div class="pt-12 pb-4 overflow-hidden" data-reveal="fade-up">
-        <div class="giant-footer-wordmark text-center">TRIMURTI</div>
-        <div class="mt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-zinc-500">
+        <div class="giant-footer-wordmark text-center" aria-hidden="true">TRIMURTI</div>
+        <div class="mt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-zinc-300">
           <span>© 2026 Trimurti Capital Broking LLP. All rights reserved.</span>
           <span>Vadodara &amp; Khamgaon, India</span>
         </div>
       </div>
     </div>
   </footer>
+
+  <div id="riskPopup" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="riskTitle">
+    <div class="bg-white max-w-lg w-full rounded-2xl border border-zinc-200 p-7 space-y-4 shadow-2xl">
+      <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-accent">
+        <span class="star-4pt w-3 h-3" aria-hidden="true"></span> SEBI Mandatory Disclosure
+      </div>
+      <h2 id="riskTitle" class="font-serif-editorial text-2xl text-[#0e364a]">Risk Disclosures on Derivatives</h2>
+      <p class="text-sm text-zinc-600 leading-relaxed">9 out of 10 individual traders in equity Futures and Options Segment incurred net losses (SEBI study).</p>
+      <div class="flex flex-wrap justify-end gap-2.5 pt-2">
+        <button type="button" data-dismiss-risk-today class="btn-outline-editorial text-xs py-2 px-4">Don't show today</button>
+        <button type="button" data-close-risk class="btn-black text-xs py-2 px-5">I Understand →</button>
+      </div>
+    </div>
+  </div>
 
   <script src="main.js" defer></script>
 </body>

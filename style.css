@@ -94,7 +94,7 @@ body {
 }
 
 .text-red-accent {
-  color: var(--accent-red);
+  color: var(--accent-red-dark);
 }
 
 .text-red-soft {
