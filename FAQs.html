@@ -12,14 +12,15 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-page="faqs">
-  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 
   <div id="riskPopup" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="riskTitle">
     <div class="bg-white max-w-lg w-full rounded-2xl border border-zinc-200 p-7 space-y-4 shadow-2xl">
       <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-accent">
-        <span class="star-4pt w-3 h-3"></span> SEBI Mandatory Disclosure
+        <span class="star-4pt w-3 h-3" aria-hidden="true"></span> SEBI Mandatory Disclosure
       </div>
-      <h3 id="riskTitle" class="font-serif-editorial text-2xl text-[#0e364a]">Risk Disclosures on Derivatives</h3>
+      <h2 id="riskTitle" class="font-serif-editorial text-2xl text-[#0e364a]">Risk Disclosures on Derivatives</h2>
       <p class="text-sm text-zinc-600 leading-relaxed">9 out of 10 individual traders in equity Futures and Options Segment incurred net losses (SEBI study).</p>
       <div class="flex flex-wrap justify-end gap-2.5 pt-2">
         <button type="button" data-dismiss-risk-today class="btn-outline-editorial text-xs py-2 px-4">Don't show today</button>
@@ -41,7 +42,7 @@
         <a href="Downloads.html" class="nav-link">Downloads</a>
         <a href="FAQs.html" class="nav-link">FAQs</a>
         <div class="relative">
-          <button type="button" id="resourcesDropdownBtn" class="nav-link inline-flex items-center gap-1" aria-expanded="false">Governance <span class="text-[10px]">▼</span></button>
+          <button type="button" id="resourcesDropdownBtn" class="nav-link inline-flex items-center gap-1" aria-expanded="false" aria-controls="resourcesDropdownMenu">Governance <span class="text-[10px]" aria-hidden="true">▼</span></button>
           <div id="resourcesDropdownMenu" class="hidden absolute right-0 mt-3 w-48 bg-white border border-zinc-200 rounded-xl shadow-lg py-2 z-50">
             <a href="Investor_Charter.html" class="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-[#0e364a]">Investor Charter</a>
             <a href="KMP.html" class="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-[#0e364a]">Key Management (KMP)</a>
@@ -51,12 +52,12 @@
       <div class="flex items-center gap-2.5">
         <a href="https://trade.trimurticapital.in:3000/#!" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-outline-editorial text-xs py-2 px-4">Login</a>
         <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="btn-black text-xs py-2 px-4">Open Demat</a>
-        <button type="button" id="mobileMenuToggle" class="lg:hidden p-2 rounded-lg border border-zinc-200 text-zinc-800" aria-label="Toggle Menu" aria-expanded="false">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button type="button" id="mobileMenuToggle" class="lg:hidden p-2 rounded-lg border border-zinc-200 text-zinc-800" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
-    <div id="mobileDrawer" class="hidden lg:hidden border-t border-zinc-200 bg-white px-4 py-4 space-y-2">
+    <div id="mobileDrawer" role="navigation" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-zinc-200 bg-white px-4 py-4 space-y-2">
       <a href="Index.html" class="block py-2 text-sm text-zinc-700">Home</a>
       <a href="AboutUs.html" class="block py-2 text-sm text-zinc-700">About Us</a>
       <a href="AMC.html" class="block py-2 text-sm text-zinc-700">Mutual Funds</a>
@@ -65,15 +66,19 @@
       <a href="FAQs.html" class="block py-2 text-sm font-medium text-zinc-900">FAQs</a>
       <a href="Investor_Charter.html" class="block py-2 text-sm text-zinc-700">Investor Charter</a>
       <a href="KMP.html" class="block py-2 text-sm text-zinc-700">KMP</a>
+      <div class="pt-2 flex gap-2">
+        <a href="https://trade.trimurticapital.in:3000/#!" target="_blank" rel="noopener noreferrer" class="btn-outline-editorial text-xs flex-1">Login</a>
+        <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="btn-black text-xs flex-1">Open Demat</a>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="bg-grid-pattern py-14 lg:py-20 border-b border-zinc-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl space-y-4" data-reveal="fade-up">
           <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-accent">
-            <span class="star-4pt w-3 h-3"></span> Help &amp; Support
+            <span class="star-4pt w-3 h-3" aria-hidden="true"></span> Help &amp; Support
           </div>
           <h1 class="font-serif-editorial text-4xl sm:text-5xl text-[#0e364a]">
             Frequently asked <span class="text-red-accent">questions</span>.
@@ -88,23 +93,24 @@
     <section class="py-12 lg:py-16 bg-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6" data-reveal="fade-up">
         <div class="space-y-4">
+          <label for="faqSearch" class="sr-only">Search FAQs by keyword</label>
           <input id="faqSearch" type="text" placeholder="Search FAQs by keyword..." class="w-full px-5 py-3 rounded-full border border-zinc-300 text-sm focus:border-[#e40746] outline-none" />
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-faq-cat="all" class="pill-tab active">All</button>
-            <button type="button" data-faq-cat="account" class="pill-tab">Account Opening</button>
-            <button type="button" data-faq-cat="trading" class="pill-tab">Trading</button>
-            <button type="button" data-faq-cat="charges" class="pill-tab">Charges</button>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="FAQ categories">
+            <button type="button" data-faq-cat="all" aria-pressed="true" class="pill-tab active">All</button>
+            <button type="button" data-faq-cat="account" aria-pressed="false" class="pill-tab">Account Opening</button>
+            <button type="button" data-faq-cat="trading" aria-pressed="false" class="pill-tab">Trading</button>
+            <button type="button" data-faq-cat="charges" aria-pressed="false" class="pill-tab">Charges</button>
           </div>
         </div>
 
         <div id="faqContainer" class="space-y-3">
           <section class="faq-section space-y-3" data-category="account">
             <div class="faq-item">
-              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-[#0e364a] flex justify-between items-center gap-4" aria-expanded="false">
+              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-[#0e364a] flex justify-between items-center gap-4" aria-expanded="false" aria-controls="faq-ans-1">
                 <span>What documents are required to open a Demat account?</span>
-                <span class="faq-chevron text-xs text-zinc-500">▼</span>
+                <span class="faq-chevron text-xs text-zinc-500" aria-hidden="true">▼</span>
               </button>
-              <div class="faq-answer px-5 text-sm text-zinc-600">
+              <div id="faq-ans-1" class="faq-answer px-5 text-sm text-zinc-600">
                 <p class="pb-4 leading-relaxed">PAN Card, Aadhaar Card, address/ID proof, bank proof (cancelled cheque or statement), and a passport-size photograph are required for KYC verification.</p>
               </div>
             </div>
@@ -112,20 +118,20 @@
 
           <section class="faq-section space-y-3" data-category="trading">
             <div class="faq-item">
-              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-[#0e364a] flex justify-between items-center gap-4" aria-expanded="false">
+              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-[#0e364a] flex justify-between items-center gap-4" aria-expanded="false" aria-controls="faq-ans-2">
                 <span>Which exchanges and segments can I trade on?</span>
-                <span class="faq-chevron text-xs text-zinc-500">▼</span>
+                <span class="faq-chevron text-xs text-zinc-500" aria-hidden="true">▼</span>
               </button>
-              <div class="faq-answer px-5 text-sm text-zinc-600">
+              <div id="faq-ans-2" class="faq-answer px-5 text-sm text-zinc-600">
                 <p class="pb-4 leading-relaxed">You can trade across NSE (1,600+ stocks) and BSE (5,000+ stocks) in Equity Delivery, Intraday, Futures &amp; Options, IPOs, and Mutual Funds.</p>
               </div>
             </div>
             <div class="faq-item">
-              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-[#0e364a] flex justify-between items-center gap-4" aria-expanded="false">
+              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-[#0e364a] flex justify-between items-center gap-4" aria-expanded="false" aria-controls="faq-ans-3">
                 <span>How do I access the Web Terminal or NEST Trader?</span>
-                <span class="faq-chevron text-xs text-zinc-500">▼</span>
+                <span class="faq-chevron text-xs text-zinc-500" aria-hidden="true">▼</span>
               </button>
-              <div class="faq-answer px-5 text-sm text-zinc-600">
+              <div id="faq-ans-3" class="faq-answer px-5 text-sm text-zinc-600">
                 <p class="pb-4 leading-relaxed">Click Login in the header to launch our Web Trading Terminal, or visit the Downloads Center to install NEST Trader for Windows.</p>
               </div>
             </div>
@@ -133,18 +139,18 @@
 
           <section class="faq-section space-y-3" data-category="charges">
             <div class="faq-item">
-              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-[#0e364a] flex justify-between items-center gap-4" aria-expanded="false">
+              <button type="button" class="faq-trigger w-full px-5 py-4 text-left font-medium text-sm sm:text-base text-[#0e364a] flex justify-between items-center gap-4" aria-expanded="false" aria-controls="faq-ans-4">
                 <span>What are the brokerage plans available?</span>
-                <span class="faq-chevron text-xs text-zinc-500">▼</span>
+                <span class="faq-chevron text-xs text-zinc-500" aria-hidden="true">▼</span>
               </button>
-              <div class="faq-answer px-5 text-sm text-zinc-600">
+              <div id="faq-ans-4" class="faq-answer px-5 text-sm text-zinc-600">
                 <p class="pb-4 leading-relaxed">We offer Basic Investor (₹0/mo, 0.5% delivery, ₹20 intraday/F&amp;O), Active Trader (₹299/mo, Zero AMC, flat ₹10 delivery/intraday/F&amp;O), and Professional (₹999/mo, flat ₹5 per trade with DMA &amp; API access).</p>
               </div>
             </div>
           </section>
         </div>
 
-        <div id="noResults" class="hidden editorial-card p-8 text-center text-sm text-zinc-500">
+        <div id="noResults" role="status" aria-live="polite" class="hidden editorial-card p-8 text-center text-sm text-zinc-500">
           No matching FAQs found. Try another keyword or category.
         </div>
       </div>
@@ -156,7 +162,7 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-[#1b506b]/80">
         <div class="space-y-2">
           <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-soft">
-            <span class="star-4pt w-3 h-3"></span> Trimurti Capital Broking LLP
+            <span class="star-4pt w-3 h-3" aria-hidden="true"></span> Trimurti Capital Broking LLP
           </div>
           <p class="text-sm text-zinc-400 max-w-md">
             SEBI Registered Stock Broker • Disciplined equities, derivatives, and mutual fund execution across NSE &amp; BSE.

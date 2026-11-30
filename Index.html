@@ -12,16 +12,17 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-page="home">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- Back to Top -->
-  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 
   <!-- SEBI Mandatory Risk Disclosure Modal -->
   <div id="riskPopup" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="riskTitle">
     <div class="bg-white max-w-lg w-full rounded-2xl border border-zinc-200 p-7 space-y-4 shadow-2xl">
       <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-accent">
-        <span class="star-4pt w-3 h-3"></span> SEBI Mandatory Disclosure
+        <span class="star-4pt w-3 h-3" aria-hidden="true"></span> SEBI Mandatory Disclosure
       </div>
-      <h3 id="riskTitle" class="font-serif-editorial text-2xl text-[#0e364a]">Risk Disclosures on Derivatives</h3>
+      <h2 id="riskTitle" class="font-serif-editorial text-2xl text-[#0e364a]">Risk Disclosures on Derivatives</h2>
       <p class="text-sm text-zinc-600 leading-relaxed">
         9 out of 10 individual traders in equity Futures and Options Segment incurred net losses (SEBI study). On average, loss makers registered net trading loss close to ₹50,000, and over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.
       </p>
@@ -47,8 +48,8 @@
         <a href="Downloads.html" class="nav-link">Downloads</a>
         <a href="FAQs.html" class="nav-link">FAQs</a>
         <div class="relative">
-          <button type="button" id="resourcesDropdownBtn" class="nav-link inline-flex items-center gap-1" aria-expanded="false">
-            Governance <span class="text-[10px]">▼</span>
+          <button type="button" id="resourcesDropdownBtn" class="nav-link inline-flex items-center gap-1" aria-expanded="false" aria-controls="resourcesDropdownMenu">
+            Governance <span class="text-[10px]" aria-hidden="true">▼</span>
           </button>
           <div id="resourcesDropdownMenu" class="hidden absolute right-0 mt-3 w-48 bg-white border border-zinc-200 rounded-xl shadow-lg py-2 z-50">
             <a href="Investor_Charter.html" class="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-[#0e364a]">Investor Charter</a>
@@ -60,14 +61,14 @@
       <div class="flex items-center gap-2.5">
         <a href="https://trade.trimurticapital.in:3000/#!" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-outline-editorial text-xs py-2 px-4">Login</a>
         <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="btn-black text-xs py-2 px-4">Open Demat</a>
-        <button type="button" id="mobileMenuToggle" class="lg:hidden p-2 rounded-lg border border-zinc-200 text-zinc-800" aria-label="Toggle Menu" aria-expanded="false">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button type="button" id="mobileMenuToggle" class="lg:hidden p-2 rounded-lg border border-zinc-200 text-zinc-800" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobileDrawer" class="hidden lg:hidden border-t border-zinc-200 bg-white px-4 py-4 space-y-2">
+    <div id="mobileDrawer" role="navigation" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-zinc-200 bg-white px-4 py-4 space-y-2">
       <a href="Index.html" class="block py-2 text-sm font-medium text-zinc-900">Home</a>
       <a href="AboutUs.html" class="block py-2 text-sm text-zinc-700">About Us</a>
       <a href="AMC.html" class="block py-2 text-sm text-zinc-700">Mutual Funds</a>
@@ -83,7 +84,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- REFERENCE 01: Asymmetric Editorial Hero with Square Grid, 4-pt Stars, Phone Input CTA, Smartphone Mockup & Floating Cards -->
     <section class="bg-grid-pattern relative overflow-hidden pt-8 pb-10 lg:pt-12 lg:pb-14 border-b border-zinc-200">
       <!-- Decorative 4-point stars -->
@@ -96,7 +97,7 @@
           <!-- Left Editorial Column -->
           <div class="lg:col-span-6 space-y-5" data-reveal="fade-up">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-200 bg-white text-xs font-medium text-zinc-600">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#e40746]"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#e40746]" aria-hidden="true"></span>
               SEBI Reg: INZ000312953 • NSE &amp; BSE Member
             </div>
 
@@ -111,16 +112,16 @@
             <!-- Integrated Phone Number Input + Black CTA -->
             <form id="heroPhoneForm" class="pt-1" novalidate>
               <div class="phone-cta-pill">
-                <span class="text-sm font-medium text-zinc-500 mr-2 select-none">+91</span>
-                <input id="heroPhoneInput" type="tel" maxlength="10" placeholder="Enter your mobile number" aria-label="Mobile number to open Demat account" />
+                <span class="text-sm font-medium text-zinc-500 mr-2 select-none" aria-hidden="true">+91</span>
+                <input id="heroPhoneInput" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="Enter your mobile number" aria-label="Mobile number to open Demat account" />
                 <button type="submit" class="btn-black text-xs sm:text-sm py-2.5 px-5 shrink-0">Open Demat →</button>
               </div>
-              <p id="heroPhoneStatus" class="text-xs text-zinc-500 mt-2">Paperless onboarding • Zero account opening fee for Basic Investor plan</p>
+              <p id="heroPhoneStatus" class="text-xs text-zinc-500 mt-2" aria-live="polite">Paperless onboarding • Zero account opening fee for Basic Investor plan</p>
             </form>
 
             <div class="flex flex-wrap items-center gap-4 pt-0.5 text-sm">
               <a href="Calculators.html" class="font-medium text-zinc-900 underline decoration-[#e40746]/50 underline-offset-4 hover:text-red-accent transition-colors">Try SIP &amp; Lump Sum Calculators →</a>
-              <span class="text-zinc-300">|</span>
+              <span class="text-zinc-300" aria-hidden="true">|</span>
               <a href="AMC.html" class="font-medium text-zinc-700 hover:text-[#0e364a] transition-colors">Explore Mutual Funds</a>
             </div>
           </div>
@@ -137,7 +138,7 @@
               <!-- Floating Card 1 -->
               <div class="floating-opinion-card absolute left-0 sm:-left-8 top-2 sm:top-8 max-w-[168px] sm:max-w-[205px] !p-2.5 sm:!p-3.5 z-20 float-gentle-alt" data-parallax="-0.04">
                 <div class="flex items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
-                  <span class="star-4pt w-2.5 h-2.5 sm:w-3 sm:h-3"></span>
+                  <span class="star-4pt w-2.5 h-2.5 sm:w-3 sm:h-3" aria-hidden="true"></span>
                   <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-red-accent">Equity &amp; F&amp;O</span>
                 </div>
                 <p class="text-[11px] sm:text-xs font-medium text-zinc-900 leading-snug">1,600+ NSE &amp; 5,000+ BSE listed stocks with live depth.</p>
@@ -184,7 +185,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto space-y-4" data-reveal="fade-up">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-200 bg-zinc-50 text-[11px] font-semibold uppercase tracking-widest text-red-accent">
-            <span class="star-4pt w-2.5 h-2.5"></span> Product Ecosystem
+            <span class="star-4pt w-2.5 h-2.5" aria-hidden="true"></span> Product Ecosystem
           </div>
           <h2 class="font-serif-editorial text-4xl sm:text-5xl lg:text-[3.5rem] text-[#0e364a]">
             One platform for every <span class="text-red-accent">market move</span>
@@ -200,7 +201,7 @@
             <div>
               <div class="flex items-center justify-between mb-5">
                 <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-100 text-red-accent flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4"/></svg>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4"/></svg>
                 </div>
                 <span class="text-[11px] font-medium text-zinc-400 tabular-nums">01</span>
               </div>
@@ -208,7 +209,7 @@
               <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">Trade 1,600+ NSE and 5,000+ BSE stocks with real-time market data.</p>
             </div>
             <span class="text-xs font-medium text-zinc-900 mt-5 inline-flex items-center gap-1.5 group-hover:text-red-accent transition-colors">
-              Explore <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+              Explore <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
             </span>
           </a>
 
@@ -216,7 +217,7 @@
             <div>
               <div class="flex items-center justify-between mb-5">
                 <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-100 text-red-accent flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                 </div>
                 <span class="text-[11px] font-medium text-zinc-400 tabular-nums">02</span>
               </div>
@@ -224,7 +225,7 @@
               <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">Hedge or trade NSE &amp; BSE F&amp;O segments with competitive flat brokerage.</p>
             </div>
             <span class="text-xs font-medium text-zinc-900 mt-5 inline-flex items-center gap-1.5 group-hover:text-red-accent transition-colors">
-              Explore <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+              Explore <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
             </span>
           </a>
 
@@ -232,7 +233,7 @@
             <div>
               <div class="flex items-center justify-between mb-5">
                 <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-100 text-red-accent flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
                 <span class="text-[11px] font-medium text-zinc-400 tabular-nums">03</span>
               </div>
@@ -240,7 +241,7 @@
               <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">Apply for IPOs seamlessly and compare top AMC schemes with zero commission.</p>
             </div>
             <span class="text-xs font-medium text-zinc-900 mt-5 inline-flex items-center gap-1.5 group-hover:text-red-accent transition-colors">
-              Explore <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+              Explore <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
             </span>
           </a>
 
@@ -248,7 +249,7 @@
             <div>
               <div class="flex items-center justify-between mb-5">
                 <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-100 text-red-accent flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                 </div>
                 <span class="text-[11px] font-medium text-zinc-400 tabular-nums">04</span>
               </div>
@@ -256,7 +257,7 @@
               <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">Model compounding outcomes and assess your investor risk profile.</p>
             </div>
             <span class="text-xs font-medium text-zinc-900 mt-5 inline-flex items-center gap-1.5 group-hover:text-red-accent transition-colors">
-              Explore <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+              Explore <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
             </span>
           </a>
         </div>
@@ -305,7 +306,7 @@
                 <!-- App Header -->
                 <div class="px-4 py-2 border-b border-zinc-100 flex items-center justify-between">
                   <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-[#36ad65]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#36ad65]" aria-hidden="true"></span>
                     <span class="text-xs font-semibold text-[#0e364a]">Trimurti Wealth</span>
                   </div>
                   <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600">NSE • BSE</span>
@@ -330,12 +331,12 @@
                     </svg>
 
                     <!-- Interactive Segment Toggle inside Showcase -->
-                    <div class="flex gap-1.5 bg-zinc-100 p-1 rounded-full">
-                      <button type="button" data-segment-tab="seg-equity" class="pill-tab active flex-1 py-1.5 text-[11px] border-0">Equities</button>
-                      <button type="button" data-segment-tab="seg-mf" class="pill-tab flex-1 py-1.5 text-[11px] border-0 bg-transparent">Mutual Funds</button>
+                    <div class="flex gap-1.5 bg-zinc-100 p-1 rounded-full" role="tablist" aria-label="Portfolio segments">
+                      <button type="button" id="tab-seg-equity" role="tab" aria-selected="true" aria-controls="seg-equity" data-segment-tab="seg-equity" class="pill-tab active flex-1 py-1.5 text-[11px] border-0">Equities</button>
+                      <button type="button" id="tab-seg-mf" role="tab" aria-selected="false" aria-controls="seg-mf" data-segment-tab="seg-mf" class="pill-tab flex-1 py-1.5 text-[11px] border-0 bg-transparent">Mutual Funds</button>
                     </div>
 
-                    <div id="seg-equity" class="segment-pane space-y-2">
+                    <div id="seg-equity" role="tabpanel" aria-labelledby="tab-seg-equity" class="segment-pane space-y-2">
                       <div class="p-2.5 rounded-xl border border-zinc-200 hover:border-zinc-300 transition-colors flex items-center justify-between">
                         <div>
                           <div class="text-xs font-semibold text-[#0e364a]">NIFTY 50 Bees</div>
@@ -368,7 +369,7 @@
                       </div>
                     </div>
 
-                    <div id="seg-mf" class="segment-pane hidden space-y-2">
+                    <div id="seg-mf" role="tabpanel" aria-labelledby="tab-seg-mf" class="segment-pane hidden space-y-2">
                       <div class="p-2.5 rounded-xl border border-zinc-200 hover:border-zinc-300 transition-colors flex items-center justify-between">
                         <div>
                           <div class="text-xs font-semibold text-[#0e364a]">SBI Bluechip Fund</div>
@@ -448,8 +449,8 @@
               <div class="relative z-10 rounded-2xl border border-[#1b506b] bg-[#092432] p-4 sm:p-5 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-[#1b506b] pb-3 mb-4">
                   <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-700" aria-hidden="true"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-700" aria-hidden="true"></span>
                     <span class="text-xs font-medium text-zinc-300 ml-2">NIFTY 24,850 CE • NSE F&amp;O</span>
                   </div>
                   <span class="text-xs font-medium text-red-soft tabular-nums">LTP ₹142.65 (+4.8%)</span>
@@ -506,7 +507,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
             <div class="lg:col-span-7 space-y-5">
               <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-soft">
-                <span class="star-4pt w-3 h-3"></span> Interactive Wealth Planning
+                <span class="star-4pt w-3 h-3" aria-hidden="true"></span> Interactive Wealth Planning
               </div>
               <h2 class="font-serif-editorial text-4xl sm:text-5xl text-white">
                 Forecast your goals with <span class="text-red-soft">precision calculators</span>
@@ -672,13 +673,17 @@
 
           <div class="lg:col-span-7 editorial-card p-6 sm:p-8" data-reveal="fade-up" data-delay="100">
             <form id="contactForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input id="name" type="text" placeholder="Full Name" required class="px-4 py-3 rounded-xl border border-zinc-300 text-sm focus:border-[#e40746] outline-none" />
-              <input id="phone" type="tel" placeholder="Phone Number" required class="px-4 py-3 rounded-xl border border-zinc-300 text-sm focus:border-[#e40746] outline-none" />
-              <input id="email" type="email" placeholder="Email Address" required class="px-4 py-3 rounded-xl border border-zinc-300 text-sm sm:col-span-2 focus:border-[#e40746] outline-none" />
+              <label for="name" class="sr-only">Full Name</label>
+              <input id="name" type="text" autocomplete="name" placeholder="Full Name" required class="px-4 py-3 rounded-xl border border-zinc-300 text-sm focus:border-[#e40746] outline-none" />
+              <label for="phone" class="sr-only">Phone Number</label>
+              <input id="phone" type="tel" autocomplete="tel" placeholder="Phone Number" required class="px-4 py-3 rounded-xl border border-zinc-300 text-sm focus:border-[#e40746] outline-none" />
+              <label for="email" class="sr-only">Email Address</label>
+              <input id="email" type="email" autocomplete="email" placeholder="Email Address" required class="px-4 py-3 rounded-xl border border-zinc-300 text-sm sm:col-span-2 focus:border-[#e40746] outline-none" />
+              <label for="message" class="sr-only">How can we help?</label>
               <input id="message" type="text" placeholder="How can we help?" required class="px-4 py-3 rounded-xl border border-zinc-300 text-sm sm:col-span-2 focus:border-[#e40746] outline-none" />
               <button type="submit" class="btn-black sm:col-span-2 py-3">Send Message →</button>
             </form>
-            <p id="contactFormStatus" class="text-sm"></p>
+            <p id="contactFormStatus" class="text-sm" aria-live="polite"></p>
           </div>
         </div>
       </div>
@@ -688,12 +693,12 @@
   <!-- Persistent Bottom Conversion Bar -->
   <div id="stickyConversionBar" class="sticky-conversion-bar flex items-center justify-between gap-3">
     <div class="flex items-center gap-2.5 min-w-0">
-      <span class="star-4pt w-3.5 h-3.5 shrink-0"></span>
+      <span class="star-4pt w-3.5 h-3.5 shrink-0" aria-hidden="true"></span>
       <span class="text-xs sm:text-sm font-medium text-zinc-900 truncate">Open your Trimurti Demat account in minutes</span>
     </div>
     <div class="flex items-center gap-2 shrink-0">
       <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="btn-black text-xs py-1.5 px-4">Open Demat →</a>
-      <button type="button" id="dismissConversionBar" class="p-1.5 text-zinc-400 hover:text-zinc-900 text-sm leading-none" aria-label="Dismiss bar">×</button>
+      <button type="button" id="dismissConversionBar" class="min-w-[28px] min-h-[28px] inline-flex items-center justify-center p-1.5 text-zinc-400 hover:text-zinc-900 text-sm leading-none" aria-label="Dismiss bar"><span aria-hidden="true">×</span></button>
     </div>
   </div>
 
@@ -704,7 +709,7 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-[#1b506b]/80">
         <div class="space-y-2">
           <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-soft">
-            <span class="star-4pt w-3 h-3"></span> Trimurti Capital Broking LLP
+            <span class="star-4pt w-3 h-3" aria-hidden="true"></span> Trimurti Capital Broking LLP
           </div>
           <p class="text-sm text-zinc-400 max-w-md">
             SEBI Registered Stock Broker • Disciplined equities, derivatives, and mutual fund execution across NSE &amp; BSE.

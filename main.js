@@ -151,8 +151,42 @@
   }
 
   /* ---------------------------------------------------------
-     4. Risk Disclosure Modal (SEBI Mandatory)
+     4. Accessible Modal Focus Management & Risk Disclosure Modal
   --------------------------------------------------------- */
+  let activeModal = null;
+  let lastFocusedEl = null;
+
+  const getFocusable = (container) =>
+    Array.from(
+      container.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => el.offsetParent !== null && !el.closest('.hidden'));
+
+  const openModal = (modalEl) => {
+    if (!modalEl) return;
+    lastFocusedEl = document.activeElement;
+    activeModal = modalEl;
+    modalEl.classList.add('show');
+    const focusables = getFocusable(modalEl);
+    if (focusables.length) {
+      focusables[0].focus();
+    } else {
+      modalEl.setAttribute('tabindex', '-1');
+      modalEl.focus();
+    }
+  };
+
+  const closeModal = (modalEl) => {
+    if (!modalEl || !modalEl.classList.contains('show')) return;
+    modalEl.classList.remove('show');
+    if (activeModal === modalEl) activeModal = null;
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
+  };
+
   const riskPopup = document.getElementById('riskPopup');
   const getTodayKey = () => {
     const now = new Date();
@@ -170,8 +204,8 @@
     return document.cookie.split(';').some((c) => c.trim() === `dontShowRiskPopup=${today}`);
   };
 
-  const showRisk = () => riskPopup?.classList.add('show');
-  const closeRisk = () => riskPopup?.classList.remove('show');
+  const showRisk = () => openModal(riskPopup);
+  const closeRisk = () => closeModal(riskPopup);
   const dismissToday = () => {
     const today = getTodayKey();
     try {
@@ -194,10 +228,38 @@
   document.querySelectorAll('[data-dismiss-risk-today]').forEach((el) => el.addEventListener('click', dismissToday));
 
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && activeModal && activeModal.classList.contains('show')) {
+      const focusables = getFocusable(activeModal);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+      return;
+    }
     if (e.key === 'Escape') {
-      closeRisk();
-      document.getElementById('fundModal')?.classList.remove('show');
-      document.getElementById('riskQuiz')?.classList.remove('show');
+      if (activeModal) {
+        closeModal(activeModal);
+      } else {
+        closeRisk();
+        closeModal(document.getElementById('fundModal'));
+        closeModal(document.getElementById('riskQuiz'));
+      }
+      if (resourcesMenu && !resourcesMenu.classList.contains('hidden')) {
+        resourcesMenu.classList.add('hidden');
+        resourcesBtn?.setAttribute('aria-expanded', 'false');
+        resourcesBtn?.focus();
+      }
+      if (mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
+        mobileDrawer.classList.add('hidden');
+        mobileToggle?.setAttribute('aria-expanded', 'false');
+        mobileToggle?.focus();
+      }
     }
   });
 
@@ -254,8 +316,12 @@
   if (segmentTabs.length) {
     segmentTabs.forEach((btn) => btn.addEventListener('click', () => {
       const target = btn.dataset.segmentTab;
-      segmentTabs.forEach((b) => b.classList.remove('active'));
+      segmentTabs.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
       document.querySelectorAll('.segment-pane').forEach((pane) => {
         pane.classList.toggle('hidden', pane.id !== target);
       });
@@ -269,8 +335,12 @@
   if (dlTabs.length) {
     dlTabs.forEach((btn) => btn.addEventListener('click', () => {
       const target = btn.dataset.downloadTab;
-      dlTabs.forEach((b) => b.classList.remove('active'));
+      dlTabs.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
       document.querySelectorAll('.download-pane').forEach((p) => p.classList.toggle('hidden', p.id !== target));
     }));
     document.querySelectorAll('[data-download-label]').forEach((a) => a.addEventListener('click', (e) => {
@@ -311,8 +381,12 @@
     };
     document.querySelectorAll('[data-faq-cat]').forEach((btn) => btn.addEventListener('click', () => {
       cat = btn.dataset.faqCat;
-      document.querySelectorAll('[data-faq-cat]').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('[data-faq-cat]').forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       filterFaq();
     }));
     search?.addEventListener('input', filterFaq);
@@ -408,8 +482,12 @@
 
     document.querySelectorAll('[data-calc-type]').forEach((btn) => btn.addEventListener('click', () => {
       mode = btn.dataset.calcType;
-      document.querySelectorAll('[data-calc-type]').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('[data-calc-type]').forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       document.getElementById('lumpsumInput')?.classList.toggle('hidden', mode !== 'lumpsum');
       document.getElementById('sipInput')?.classList.toggle('hidden', mode !== 'sip');
       update();
@@ -437,10 +515,10 @@
       document.getElementById('quizContainer')?.classList.remove('hidden');
       document.getElementById('quizResults')?.classList.add('hidden');
       showQ(1);
-      quizModal?.classList.add('show');
+      openModal(quizModal);
     });
-    document.getElementById('closeQuizBtn')?.addEventListener('click', () => quizModal?.classList.remove('show'));
-    quizModal?.addEventListener('click', (e) => { if (e.target === quizModal) quizModal.classList.remove('show'); });
+    document.getElementById('closeQuizBtn')?.addEventListener('click', () => closeModal(quizModal));
+    quizModal?.addEventListener('click', (e) => { if (e.target === quizModal) closeModal(quizModal); });
     document.getElementById('nextBtn')?.addEventListener('click', () => {
       const sel = document.querySelector(`input[name="q${curQ}"]:checked`);
       if (!sel) return alert('Please select an answer');
@@ -475,9 +553,11 @@
       }
       document.getElementById('quizContainer')?.classList.add('hidden');
       document.getElementById('quizResults')?.classList.remove('hidden');
-      document.getElementById('profileType').textContent = profile;
+      const profileEl = document.getElementById('profileType');
+      profileEl.textContent = profile;
       document.getElementById('profileDescription').textContent = desc;
       document.getElementById('recommendations').innerHTML = recs.map((r) => `<li class="py-1 text-zinc-700">✓ ${r}</li>`).join('');
+      profileEl?.focus();
     });
     document.getElementById('quizProfileOpenBtn')?.addEventListener('click', () => {
       alert('Thank you for your interest! Our team will contact you shortly with investment options.');
@@ -509,7 +589,7 @@
       const tbody = document.getElementById('fundsBody');
       document.getElementById('fundCount').textContent = currentFunds.length;
       tbody.innerHTML = currentFunds.map((f) => `
-        <tr class="cursor-pointer" data-code="${f.schemeCode}">
+        <tr class="cursor-pointer" tabindex="0" role="button" data-code="${f.schemeCode}">
           <td>
             <div class="font-medium text-zinc-900">${f.name.slice(0, 70)}</div>
             <div class="text-xs text-zinc-500 tabular-nums">Code: ${f.schemeCode}</div>
@@ -522,19 +602,29 @@
           <td class="font-medium text-red-accent tabular-nums">${f.returns['5Y'].toFixed(2)}%</td>
         </tr>`).join('');
 
-      tbody.querySelectorAll('tr[data-code]').forEach((row) => row.addEventListener('click', () => {
+      const openFundDetails = (row) => {
         const f = currentFunds.find((x) => String(x.schemeCode) === row.dataset.code);
         if (!f || !fundModal) return;
         document.getElementById('modalContent').innerHTML = `
-          <h3 class="font-serif-editorial text-2xl text-zinc-950 mb-2">${f.name}</h3>
+          <h2 id="fundModalTitle" class="font-serif-editorial text-2xl text-zinc-950 mb-2">${f.name}</h2>
           <p class="text-sm text-zinc-600 mb-5 tabular-nums">Latest NAV: ₹ ${f.nav.toFixed(2)} (${f.navDate})</p>
           <button type="button" id="advBtn" class="btn-black w-full">Contact Advisor →</button>`;
         document.getElementById('advBtn')?.addEventListener('click', () => {
           alert('Thank you for your interest! Our team will contact you shortly.');
-          fundModal.classList.remove('show');
+          closeModal(fundModal);
         });
-        fundModal.classList.add('show');
-      }));
+        openModal(fundModal);
+      };
+
+      tbody.querySelectorAll('tr[data-code]').forEach((row) => {
+        row.addEventListener('click', () => openFundDetails(row));
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openFundDetails(row);
+          }
+        });
+      });
     };
 
     const showDemo = () => {
@@ -545,16 +635,20 @@
       render();
     };
 
-    document.getElementById('closeFundModal')?.addEventListener('click', () => fundModal?.classList.remove('show'));
-    fundModal?.addEventListener('click', (e) => { if (e.target === fundModal) fundModal.classList.remove('show'); });
+    document.getElementById('closeFundModal')?.addEventListener('click', () => closeModal(fundModal));
+    fundModal?.addEventListener('click', (e) => { if (e.target === fundModal) closeModal(fundModal); });
     document.getElementById('showTop10Btn')?.addEventListener('click', () => {
       currentFunds = allFunds.slice(0, 10);
       document.getElementById('viewMode').textContent = 'Top 10 Funds';
       render();
     });
     document.querySelectorAll('[data-amc-chip]').forEach((c) => c.addEventListener('click', () => {
-      document.querySelectorAll('[data-amc-chip]').forEach((x) => x.classList.remove('active'));
+      document.querySelectorAll('[data-amc-chip]').forEach((x) => {
+        x.classList.remove('active');
+        x.setAttribute('aria-pressed', 'false');
+      });
       c.classList.add('active');
+      c.setAttribute('aria-pressed', 'true');
       const m = allFunds.filter((f) => f.name.toUpperCase().includes(c.dataset.amcChip.toUpperCase()));
       currentFunds = m.length ? m : demo.filter((f) => f.name.toUpperCase().includes(c.dataset.amcChip.toUpperCase()));
       document.getElementById('viewMode').textContent = `${c.dataset.amcChip} Mutual Funds`;

@@ -42,11 +42,35 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  scroll-padding-bottom: 88px;
   font-family: var(--font-sans);
   color: var(--text-ink);
   background-color: var(--bg-white);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 60;
+  background: var(--text-ink);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  box-shadow: var(--shadow-bar);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  outline: 2px solid var(--accent-red);
+  outline-offset: 2px;
 }
 
 body {
@@ -517,6 +541,7 @@ input[type="range"].fin-slider::-webkit-slider-thumb {
 .sticky-conversion-bar.hidden-bar {
   transform: translateX(-50%) translateY(130%);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -536,6 +561,7 @@ input[type="range"].fin-slider::-webkit-slider-thumb {
   align-items: center;
   justify-content: center;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(10px);
   transition: all 0.25s var(--ease-out-expo);
@@ -545,6 +571,7 @@ input[type="range"].fin-slider::-webkit-slider-thumb {
 
 .back-to-top.show {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
 }
@@ -766,9 +793,15 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+[tabindex="0"]:focus-visible {
   outline: 2px solid var(--accent-red);
   outline-offset: 2px;
+}
+
+input[type="range"].fin-slider:focus-visible {
+  outline: 2px solid var(--accent-red);
+  outline-offset: 4px;
 }
 
 @media (max-width: 640px) {

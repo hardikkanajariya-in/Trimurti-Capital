@@ -12,14 +12,15 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-page="kmp">
-  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 
   <div id="riskPopup" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="riskTitle">
     <div class="bg-white max-w-lg w-full rounded-2xl border border-zinc-200 p-7 space-y-4 shadow-2xl">
       <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-accent">
-        <span class="star-4pt w-3 h-3"></span> SEBI Mandatory Disclosure
+        <span class="star-4pt w-3 h-3" aria-hidden="true"></span> SEBI Mandatory Disclosure
       </div>
-      <h3 id="riskTitle" class="font-serif-editorial text-2xl text-[#0e364a]">Risk Disclosures on Derivatives</h3>
+      <h2 id="riskTitle" class="font-serif-editorial text-2xl text-[#0e364a]">Risk Disclosures on Derivatives</h2>
       <p class="text-sm text-zinc-600 leading-relaxed">9 out of 10 individual traders in equity Futures and Options Segment incurred net losses (SEBI study).</p>
       <div class="flex flex-wrap justify-end gap-2.5 pt-2">
         <button type="button" data-dismiss-risk-today class="btn-outline-editorial text-xs py-2 px-4">Don't show today</button>
@@ -41,7 +42,7 @@
         <a href="Downloads.html" class="nav-link">Downloads</a>
         <a href="FAQs.html" class="nav-link">FAQs</a>
         <div class="relative">
-          <button type="button" id="resourcesDropdownBtn" class="nav-link inline-flex items-center gap-1" aria-expanded="false">Governance <span class="text-[10px]">▼</span></button>
+          <button type="button" id="resourcesDropdownBtn" class="nav-link inline-flex items-center gap-1" aria-expanded="false" aria-controls="resourcesDropdownMenu">Governance <span class="text-[10px]" aria-hidden="true">▼</span></button>
           <div id="resourcesDropdownMenu" class="hidden absolute right-0 mt-3 w-48 bg-white border border-zinc-200 rounded-xl shadow-lg py-2 z-50">
             <a href="Investor_Charter.html" class="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-[#0e364a]">Investor Charter</a>
             <a href="KMP.html" class="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-[#0e364a]">Key Management (KMP)</a>
@@ -51,12 +52,12 @@
       <div class="flex items-center gap-2.5">
         <a href="https://trade.trimurticapital.in:3000/#!" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-outline-editorial text-xs py-2 px-4">Login</a>
         <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="btn-black text-xs py-2 px-4">Open Demat</a>
-        <button type="button" id="mobileMenuToggle" class="lg:hidden p-2 rounded-lg border border-zinc-200 text-zinc-800" aria-label="Toggle Menu" aria-expanded="false">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button type="button" id="mobileMenuToggle" class="lg:hidden p-2 rounded-lg border border-zinc-200 text-zinc-800" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
-    <div id="mobileDrawer" class="hidden lg:hidden border-t border-zinc-200 bg-white px-4 py-4 space-y-2">
+    <div id="mobileDrawer" role="navigation" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-zinc-200 bg-white px-4 py-4 space-y-2">
       <a href="Index.html" class="block py-2 text-sm text-zinc-700">Home</a>
       <a href="AboutUs.html" class="block py-2 text-sm text-zinc-700">About Us</a>
       <a href="AMC.html" class="block py-2 text-sm text-zinc-700">Mutual Funds</a>
@@ -65,16 +66,20 @@
       <a href="FAQs.html" class="block py-2 text-sm text-zinc-700">FAQs</a>
       <a href="Investor_Charter.html" class="block py-2 text-sm text-zinc-700">Investor Charter</a>
       <a href="KMP.html" class="block py-2 text-sm font-medium text-zinc-900">KMP</a>
+      <div class="pt-2 flex gap-2">
+        <a href="https://trade.trimurticapital.in:3000/#!" target="_blank" rel="noopener noreferrer" class="btn-outline-editorial text-xs flex-1">Login</a>
+        <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="btn-black text-xs flex-1">Open Demat</a>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="bg-grid-pattern py-14 lg:py-20 border-b border-zinc-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-4" data-reveal="fade-up">
             <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-accent">
-              <span class="star-4pt w-3 h-3"></span> Leadership &amp; Compliance
+              <span class="star-4pt w-3 h-3" aria-hidden="true"></span> Leadership &amp; Compliance
             </div>
             <h1 class="font-serif-editorial text-4xl sm:text-5xl text-[#0e364a]">
               Key Management <span class="text-red-accent">Personnel</span>
@@ -114,7 +119,7 @@
 
         <div class="editorial-card p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 class="font-semibold text-base text-[#0e364a]">Need to escalate an investor grievance?</h3>
+            <h2 class="font-semibold text-base text-[#0e364a]">Need to escalate an investor grievance?</h2>
             <p class="text-sm text-zinc-600 mt-0.5">Review our Investor Charter for SEBI SCORES &amp; SMART ODR resolution timelines.</p>
           </div>
           <a href="Investor_Charter.html" class="btn-black text-xs px-5 shrink-0">View Investor Charter →</a>
@@ -128,7 +133,7 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-[#1b506b]/80">
         <div class="space-y-2">
           <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-soft">
-            <span class="star-4pt w-3 h-3"></span> Trimurti Capital Broking LLP
+            <span class="star-4pt w-3 h-3" aria-hidden="true"></span> Trimurti Capital Broking LLP
           </div>
           <p class="text-sm text-zinc-400 max-w-md">
             SEBI Registered Stock Broker • Disciplined equities, derivatives, and mutual fund execution across NSE &amp; BSE.
