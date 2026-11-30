@@ -2,8 +2,8 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/Index.html",
-      "destination": "/",
+      "source": "/",
+      "destination": "/Index.html",
       "permanent": true
     }
   ],
