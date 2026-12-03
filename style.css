@@ -128,6 +128,25 @@ body {
   background-size: 48px 48px;
 }
 
+.not-found {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  justify-content: center;
+  justify-items: start;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.not-found h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+.not-found p {
+  margin: 0;
+}
+
 /* Decorative 4-Point Stars */
 .star-4pt {
   display: inline-block;
