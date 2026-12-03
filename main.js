@@ -1,77 +1,119 @@
 (function () {
   'use strict';
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------------------------------------------------------
-     1. Sticky Header, Back to Top & Active Nav Link
-  --------------------------------------------------------- */
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const header = document.querySelector('.site-header');
+  const main = document.getElementById('main-content');
+  const skipLink = document.querySelector('.skip-link');
   const backToTop = document.getElementById('backToTop');
-  const mobileToggle = document.getElementById('mobileMenuToggle');
-  const mobileDrawer = document.getElementById('mobileDrawer');
-  const resourcesBtn = document.getElementById('resourcesDropdownBtn');
-  const resourcesMenu = document.getElementById('resourcesDropdownMenu');
+  const conversionBar = document.getElementById('stickyConversionBar');
 
-  const currentFile = (window.location.pathname.split('/').pop() || 'Index.html').toLowerCase();
-  document.querySelectorAll('.nav-link').forEach((link) => {
-    const href = (link.getAttribute('href') || '').toLowerCase();
-    if (href === currentFile || (currentFile === '' && href === 'index.html')) {
-      link.classList.add('active');
-    }
-  });
+  const updateHeader = () => {
+    header.classList.toggle('scrolled', window.scrollY > 16);
+    backToTop.classList.toggle('show', window.scrollY > 360 || document.activeElement === backToTop);
+  };
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  backToTop.addEventListener('blur', () => requestAnimationFrame(updateHeader));
+  updateHeader();
 
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (header) header.classList.toggle('scrolled', y > 16);
-    if (backToTop) backToTop.classList.toggle('show', y > 360);
-  }, { passive: true });
-
-  backToTop?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-  });
-
-  mobileToggle?.addEventListener('click', () => {
-    const expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
-    mobileToggle.setAttribute('aria-expanded', String(!expanded));
-    mobileDrawer?.classList.toggle('hidden');
-  });
-
-  if (resourcesBtn && resourcesMenu) {
-    resourcesBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isHidden = resourcesMenu.classList.toggle('hidden');
-      resourcesBtn.setAttribute('aria-expanded', String(!isHidden));
+  const followDisclosure = (button, panel) => {
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open) => {
+      button.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('hidden', !open);
+    };
+    const contains = (target) => button.contains(target) || panel.contains(target);
+    button.addEventListener('click', () => setOpen(!isOpen()));
+    document.addEventListener('click', (event) => {
+      if (!isOpen() || contains(event.target)) return;
+      if (panel.contains(document.activeElement)) button.focus();
+      setOpen(false);
     });
-    document.addEventListener('click', (e) => {
-      if (!resourcesBtn.contains(e.target) && !resourcesMenu.contains(e.target)) {
-        resourcesMenu.classList.add('hidden');
-        resourcesBtn.setAttribute('aria-expanded', 'false');
+    for (const element of [button, panel]) {
+      element.addEventListener('focusout', (event) => {
+        if (event.relatedTarget && !contains(event.relatedTarget)) setOpen(false);
+      });
+    }
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !isOpen() || !contains(document.activeElement)) return;
+      button.focus();
+      setOpen(false);
+    });
+    return setOpen;
+  };
+
+  const closeMobile = followDisclosure(
+    document.getElementById('mobileMenuToggle'), document.getElementById('mobileDrawer')
+  );
+  const closeGovernance = followDisclosure(
+    document.getElementById('resourcesDropdownBtn'), document.getElementById('resourcesDropdownMenu')
+  );
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', () => {
+    if (header.contains(document.activeElement) && !document.activeElement.getClientRects().length) {
+      header.querySelector('a').focus();
+    }
+    closeMobile(false);
+    closeGovernance(false);
+  });
+
+  skipLink.addEventListener('click', () => main.focus({ preventScroll: true }));
+  backToTop.addEventListener('click', () => {
+    skipLink.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: motion.matches ? 'instant' : 'smooth' });
+  });
+
+  const updateScrollPadding = () => {
+    const barHeight = conversionBar && !conversionBar.classList.contains('hidden-bar') &&
+      getComputedStyle(conversionBar).position === 'fixed'
+      ? window.innerHeight - conversionBar.getBoundingClientRect().top : 0;
+    const headerHeight = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+    const root = document.documentElement.style;
+    root.setProperty('--header-height', header.offsetHeight + 'px');
+    root.setProperty('--header-clearance', headerHeight + 12 + 'px');
+    root.setProperty('--bottom-clearance', barHeight + 12 + 'px');
+  };
+  const resizeObserver = new ResizeObserver(updateScrollPadding);
+  resizeObserver.observe(header);
+  if (conversionBar) {
+    resizeObserver.observe(conversionBar);
+    try {
+      if (sessionStorage.getItem('dismissConversionBar') === 'true') {
+        conversionBar.classList.add('hidden-bar');
+      }
+    } catch { /* Session storage may be unavailable. */ }
+
+    document.getElementById('dismissConversionBar').addEventListener('click', () => {
+      conversionBar.classList.add('hidden-bar');
+      updateScrollPadding();
+      document.querySelector('.site-footer a').focus();
+      try {
+        sessionStorage.setItem('dismissConversionBar', 'true');
+      } catch { /* Keep the bar dismissed on this page. */ }
+    });
+  }
+  window.addEventListener('resize', updateScrollPadding);
+  updateScrollPadding();
+
+  document.addEventListener('focusin', ({ target }) => {
+    if (target.closest('dialog, .site-header, .skip-link, .sticky-conversion-bar, .back-to-top')) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== target) return;
+      const rect = target.getBoundingClientRect();
+      const padding = getComputedStyle(document.documentElement);
+      const top = parseFloat(padding.scrollPaddingTop);
+      const bottom = window.innerHeight - parseFloat(padding.scrollPaddingBottom);
+      if (rect.top < top || (rect.bottom > bottom && rect.height < bottom - top)) {
+        target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
       }
     });
-  }
-
-  /* ---------------------------------------------------------
-     2. Persistent Bottom Conversion Bar
-  --------------------------------------------------------- */
-  const conversionBar = document.getElementById('stickyConversionBar');
-  const dismissBarBtn = document.getElementById('dismissConversionBar');
-  if (conversionBar) {
-    if (sessionStorage.getItem('dismissConversionBar') === 'true') {
-      conversionBar.classList.add('hidden-bar');
-    }
-    dismissBarBtn?.addEventListener('click', () => {
-      conversionBar.classList.add('hidden-bar');
-      sessionStorage.setItem('dismissConversionBar', 'true');
-    });
-  }
+  });
 
   /* ---------------------------------------------------------
      3. Scroll-Triggered Reveals, Count-Ups & Subtle Parallax
   --------------------------------------------------------- */
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (revealEls.length) {
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    if (motion.matches || !('IntersectionObserver' in window)) {
       revealEls.forEach((el) => el.classList.add('revealed'));
     } else {
       const revealObserver = new IntersectionObserver((entries, obs) => {
@@ -88,7 +130,15 @@
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
 
-      revealEls.forEach((el) => revealObserver.observe(el));
+      revealEls.forEach((el) => {
+        el.classList.add('reveal-pending');
+        revealObserver.observe(el);
+      });
+      motion.addEventListener('change', () => {
+        if (!motion.matches) return;
+        revealObserver.disconnect();
+        revealEls.forEach((el) => el.classList.add('revealed'));
+      });
     }
   }
 
@@ -99,14 +149,11 @@
       const prefix = el.dataset.countPrefix || '';
       const suffix = el.dataset.countSuffix || '';
       const decimals = parseInt(el.dataset.countDecimals || '0', 10);
-      if (prefersReducedMotion) {
-        el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
-        return;
-      }
+      if (motion.matches) return;
       const duration = 1100;
       const start = performance.now();
       const step = (now) => {
-        const progress = Math.min((now - start) / duration, 1);
+        const progress = motion.matches ? 1 : Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         const current = target * eased;
         el.textContent = `${prefix}${decimals > 0 ? current.toFixed(decimals) : Math.round(current).toLocaleString('en-IN')}${suffix}`;
@@ -130,11 +177,15 @@
   }
 
   const parallaxEls = document.querySelectorAll('[data-parallax]');
-  if (parallaxEls.length && !prefersReducedMotion) {
+  if (parallaxEls.length) {
     let ticking = false;
     const updateParallax = () => {
       const vh = window.innerHeight;
       parallaxEls.forEach((el) => {
+        if (motion.matches) {
+          el.style.removeProperty('transform');
+          return;
+        }
         const speed = parseFloat(el.dataset.parallax || '0.06');
         const rect = el.getBoundingClientRect();
         const offset = (rect.top + rect.height / 2 - vh / 2) * speed;
@@ -143,49 +194,39 @@
       ticking = false;
     };
     window.addEventListener('scroll', () => {
-      if (!ticking) {
+      if (!ticking && !motion.matches) {
         requestAnimationFrame(updateParallax);
         ticking = true;
       }
     }, { passive: true });
+    motion.addEventListener('change', updateParallax);
   }
 
   /* ---------------------------------------------------------
      4. Accessible Modal Focus Management & Risk Disclosure Modal
   --------------------------------------------------------- */
-  let activeModal = null;
-  let lastFocusedEl = null;
-
-  const getFocusable = (container) =>
-    Array.from(
-      container.querySelectorAll(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      )
-    ).filter((el) => el.offsetParent !== null && !el.closest('.hidden'));
-
-  const openModal = (modalEl) => {
-    if (!modalEl) return;
-    lastFocusedEl = document.activeElement;
-    activeModal = modalEl;
-    modalEl.classList.add('show');
-    const focusables = getFocusable(modalEl);
-    if (focusables.length) {
-      focusables[0].focus();
-    } else {
-      modalEl.setAttribute('tabindex', '-1');
-      modalEl.focus();
-    }
+  const openModal = (dialog) => {
+    if (dialog.open) return;
+    const previousFocus = document.activeElement;
+    dialog.addEventListener('close', () => {
+      if (previousFocus === document.body) {
+        skipLink.focus();
+      } else if (previousFocus.getClientRects().length) {
+        previousFocus.focus();
+      }
+    }, { once: true });
+    dialog.showModal();
   };
 
-  const closeModal = (modalEl) => {
-    if (!modalEl || !modalEl.classList.contains('show')) return;
-    modalEl.classList.remove('show');
-    if (activeModal === modalEl) activeModal = null;
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-      lastFocusedEl.focus();
-      lastFocusedEl = null;
-    }
-  };
+  document.querySelectorAll('dialog').forEach((dialog) => {
+    let startedOnBackdrop;
+    dialog.addEventListener('pointerdown', (event) => {
+      startedOnBackdrop = event.target === dialog;
+    });
+    dialog.addEventListener('click', (event) => {
+      if (startedOnBackdrop && event.target === dialog) dialog.close();
+    });
+  });
 
   const riskPopup = document.getElementById('riskPopup');
   const getTodayKey = () => {
@@ -205,12 +246,11 @@
   };
 
   const showRisk = () => openModal(riskPopup);
-  const closeRisk = () => closeModal(riskPopup);
+  const closeRisk = () => riskPopup.close();
   const dismissToday = () => {
     const today = getTodayKey();
     try {
       localStorage.setItem('dontShowRiskPopup', today);
-      sessionStorage.setItem('hidePopup', 'true');
     } catch { /* ignore storage restrictions */ }
     const endOfDay = new Date();
     endOfDay.setHours(23, 59, 59, 999);
@@ -218,143 +258,96 @@
     closeRisk();
   };
 
-  document.querySelectorAll('[data-open-risk]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
+  let riskTimer;
+  document.querySelectorAll('[data-open-risk]').forEach((button) => {
+    button.addEventListener('click', () => {
+      clearTimeout(riskTimer);
       showRisk();
     });
   });
-  document.querySelectorAll('[data-close-risk]').forEach((el) => el.addEventListener('click', closeRisk));
-  document.querySelectorAll('[data-dismiss-risk-today]').forEach((el) => el.addEventListener('click', dismissToday));
+  document.querySelectorAll('[data-close-risk]').forEach((button) => button.addEventListener('click', closeRisk));
+  document.querySelectorAll('[data-dismiss-risk-today]').forEach((button) => button.addEventListener('click', dismissToday));
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' && activeModal && activeModal.classList.contains('show')) {
-      const focusables = getFocusable(activeModal);
-      if (!focusables.length) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-      return;
-    }
-    if (e.key === 'Escape') {
-      if (activeModal) {
-        closeModal(activeModal);
-      } else {
-        closeRisk();
-        closeModal(document.getElementById('fundModal'));
-        closeModal(document.getElementById('riskQuiz'));
-      }
-      if (resourcesMenu && !resourcesMenu.classList.contains('hidden')) {
-        resourcesMenu.classList.add('hidden');
-        resourcesBtn?.setAttribute('aria-expanded', 'false');
-        resourcesBtn?.focus();
-      }
-      if (mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
-        mobileDrawer.classList.add('hidden');
-        mobileToggle?.setAttribute('aria-expanded', 'false');
-        mobileToggle?.focus();
-      }
-    }
-  });
-
-  if (riskPopup) {
-    riskPopup.addEventListener('click', (e) => {
-      if (e.target === riskPopup) closeRisk();
-    });
-    if (document.body.dataset.page === 'home' && !isRiskDismissedToday()) {
-      setTimeout(showRisk, 450);
-    }
+  if (document.body.dataset.page === 'home' && !isRiskDismissedToday()) {
+    riskTimer = setTimeout(showRisk, 450);
   }
 
   /* ---------------------------------------------------------
      5. Homepage Hero Phone CTA & Contact Form
   --------------------------------------------------------- */
   const heroPhoneForm = document.getElementById('heroPhoneForm');
-  heroPhoneForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
+  if (heroPhoneForm) {
     const input = document.getElementById('heroPhoneInput');
     const status = document.getElementById('heroPhoneStatus');
-    const digits = (input?.value || '').replace(/\D/g, '');
-    if (digits.length < 10) {
-      if (status) {
+    input.addEventListener('input', () => {
+      if (!input.hasAttribute('aria-invalid')) return;
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-errormessage');
+      status.textContent = '';
+    });
+    heroPhoneForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!/^\d{10}$/.test(input.value.trim())) {
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-errormessage', status.id);
         status.textContent = 'Please enter a valid 10-digit mobile number.';
-        status.className = 'text-xs text-rose-600 mt-2';
+        input.focus();
+        return;
       }
-      input?.focus();
-      return;
-    }
-    if (status) {
-      status.textContent = 'Redirecting you to Trimurti Demat onboarding...';
-      status.className = 'text-xs text-red-accent font-medium mt-2';
-    }
-    window.open('https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/', '_blank', 'noopener,noreferrer');
-  });
+      status.textContent = 'Opening Trimurti Demat onboarding in a new tab.';
+      window.open('https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/', '_blank', 'noopener,noreferrer');
+    });
+  }
 
   const contactForm = document.getElementById('contactForm');
   contactForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     const status = document.getElementById('contactFormStatus');
-    const name = document.getElementById('name')?.value.trim();
-    if (!name) return;
     if (status) {
-      status.textContent = `Thank you, ${name}. Your inquiry has been received by Trimurti Capital Broking LLP.`;
-      status.className = 'text-sm font-medium text-red-accent mt-3';
+      status.textContent = 'This form cannot send messages online.';
+      status.classList.add('font-medium', 'text-red-accent');
     }
-    contactForm.reset();
   });
 
-  /* ---------------------------------------------------------
-     6. Homepage Interactive Segment Tabs
-  --------------------------------------------------------- */
-  const segmentTabs = document.querySelectorAll('[data-segment-tab]');
-  if (segmentTabs.length) {
-    segmentTabs.forEach((btn) => btn.addEventListener('click', () => {
-      const target = btn.dataset.segmentTab;
-      segmentTabs.forEach((b) => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
+  /* Portfolio and download tabs */
+  document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+    const downloadStatus = document.getElementById('downloadStatus');
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const select = (selected) => {
+      if (downloadStatus) downloadStatus.textContent = '';
+      tabs.forEach((tab) => {
+        const current = tab === selected;
+        tab.classList.toggle('active', current);
+        tab.setAttribute('aria-selected', String(current));
+        tab.tabIndex = current ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !current;
       });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      document.querySelectorAll('.segment-pane').forEach((pane) => {
-        pane.classList.toggle('hidden', pane.id !== target);
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (event) => {
+        const destinations = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        };
+        const destination = destinations[event.key];
+        if (destination === undefined) return;
+        event.preventDefault();
+        const next = tabs[destination];
+        select(next);
+        next.focus();
       });
-    }));
-  }
+    });
+  });
 
-  /* ---------------------------------------------------------
-     7. Downloads Page Tabs & Actions
-  --------------------------------------------------------- */
-  const dlTabs = document.querySelectorAll('[data-download-tab]');
-  if (dlTabs.length) {
-    dlTabs.forEach((btn) => btn.addEventListener('click', () => {
-      const target = btn.dataset.downloadTab;
-      dlTabs.forEach((b) => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      document.querySelectorAll('.download-pane').forEach((p) => p.classList.toggle('hidden', p.id !== target));
-    }));
-    document.querySelectorAll('[data-download-label]').forEach((a) => a.addEventListener('click', (e) => {
-      e.preventDefault();
-      const toast = document.getElementById('downloadToast');
-      if (toast) {
-        toast.textContent = `Download initiated: ${a.dataset.downloadLabel}`;
-        toast.classList.remove('hidden');
-        setTimeout(() => toast.classList.add('hidden'), 3500);
-      } else {
-        alert(`Download started: ${a.dataset.downloadLabel}`);
-      }
-    }));
-  }
+  document.querySelectorAll('[data-download-label]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.getElementById('downloadStatus').textContent =
+        button.dataset.downloadLabel + ' is currently unavailable for download.';
+    });
+  });
 
   /* ---------------------------------------------------------
      8. FAQs Search, Filter & Accordion
@@ -364,6 +357,7 @@
     let cat = 'all';
     const search = document.getElementById('faqSearch');
     const noRes = document.getElementById('noResults');
+    const status = document.getElementById('faqStatus');
     const filterFaq = () => {
       const q = (search?.value || '').trim().toLowerCase();
       let total = 0;
@@ -377,7 +371,10 @@
         });
         sec.classList.toggle('hidden', vis === 0);
       });
-      noRes?.classList.toggle('hidden', total > 0);
+      noRes.classList.toggle('hidden', total > 0);
+      status.textContent = total
+        ? total + (total === 1 ? ' matching question.' : ' matching questions.')
+        : noRes.textContent.trim();
     };
     document.querySelectorAll('[data-faq-cat]').forEach((btn) => btn.addEventListener('click', () => {
       cat = btn.dataset.faqCat;
@@ -394,6 +391,7 @@
       const item = tr.closest('.faq-item');
       const open = item.classList.toggle('open');
       tr.setAttribute('aria-expanded', String(open));
+      document.getElementById(tr.getAttribute('aria-controls')).inert = !open;
     }));
   }
 
@@ -409,8 +407,11 @@
     const rEl = document.getElementById('return');
     const yEl = document.getElementById('years');
     const fmt = (n) => Math.round(n).toLocaleString('en-IN');
+    const projectionData = document.getElementById('projectionData');
+    const resultStatus = document.getElementById('calculatorStatus');
+    let resultTimer;
 
-    const update = () => {
+    const update = (announce = false) => {
       const r = parseFloat(rEl.value) / 100;
       const n = parseFloat(yEl.value);
       let inv, totInv, mat;
@@ -434,23 +435,40 @@
       document.getElementById('yearsValue').textContent = n;
       document.getElementById('maturityAmount').textContent = '₹ ' + fmt(mat);
       document.getElementById('totalInvestment').textContent = '₹ ' + fmt(totInv);
-      document.getElementById('totalGain').textContent = '₹ ' + fmt(gain);
       document.getElementById('totalGainHighlight').textContent = '₹ ' + fmt(gain);
+      pEl.setAttribute('aria-valuetext', fmt(Number(pEl.value)) + ' rupees');
+      sEl.setAttribute('aria-valuetext', fmt(Number(sEl.value)) + ' rupees');
+      rEl.setAttribute('aria-valuetext', rEl.value + ' percent per year');
+      yEl.setAttribute('aria-valuetext', n + (n === 1 ? ' year' : ' years'));
+
+      if (announce) {
+        clearTimeout(resultTimer);
+        resultTimer = setTimeout(() => {
+          resultStatus.textContent = 'Maturity amount: ' + fmt(mat) +
+            ' rupees. Total investment: ' + fmt(totInv) +
+            ' rupees. Estimated gain: ' + fmt(gain) + ' rupees.';
+        }, 350);
+      }
+
+      const labels = [];
+      const vals = [];
+      for (let i = 0; i <= n; i++) {
+        labels.push('Yr ' + i);
+        if (mode === 'lumpsum') {
+          vals.push(inv * Math.pow(1 + r, i));
+        } else {
+          const m = i * 12;
+          const mr = r / 12;
+          vals.push(m === 0 ? 0 : inv * ((Math.pow(1 + mr, m) - 1) / mr) * (1 + mr));
+        }
+      }
+      projectionData.innerHTML = vals.map((value, year) =>
+        '<tr><th scope="row">' + year + '</th><td class="tabular-nums">' + fmt(value) + '</td></tr>'
+      ).join('');
 
       const canvas = document.getElementById('investmentChart');
-      if (canvas && typeof Chart !== 'undefined') {
-        const labels = [];
-        const vals = [];
-        for (let i = 0; i <= n; i++) {
-          labels.push('Yr ' + i);
-          if (mode === 'lumpsum') {
-            vals.push(inv * Math.pow(1 + r, i));
-          } else {
-            const m = i * 12;
-            const mr = r / 12;
-            vals.push(m === 0 ? 0 : inv * ((Math.pow(1 + mr, m) - 1) / mr) * (1 + mr));
-          }
-        }
+      if (typeof Chart !== 'undefined') {
+        document.getElementById('chartContainer').classList.remove('hidden');
         if (chart) chart.destroy();
         chart = new Chart(canvas.getContext('2d'), {
           type: 'line',
@@ -470,10 +488,12 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            animation: motion.matches ? false : undefined,
+            events: ['click'],
             plugins: { legend: { display: false } },
             scales: {
-              x: { grid: { display: false } },
-              y: { grid: { color: '#f4f4f5' } }
+              x: { grid: { display: false }, ticks: { color: '#52525b' } },
+              y: { grid: { color: '#f4f4f5' }, ticks: { color: '#52525b' } }
             }
           }
         });
@@ -490,51 +510,60 @@
       btn.setAttribute('aria-pressed', 'true');
       document.getElementById('lumpsumInput')?.classList.toggle('hidden', mode !== 'lumpsum');
       document.getElementById('sipInput')?.classList.toggle('hidden', mode !== 'sip');
-      update();
+      update(true);
     }));
 
-    [pEl, sEl, rEl, yEl].forEach((el) => el?.addEventListener('input', update));
+    [pEl, sEl, rEl, yEl].forEach((input) => input.addEventListener('input', () => update(true)));
+    motion.addEventListener('change', () => update());
     document.getElementById('calcStartBtn')?.addEventListener('click', () => {
       alert('Thank you for your interest! Our team will contact you shortly with investment options.');
     });
     update();
 
     const quizModal = document.getElementById('riskQuiz');
-    let curQ = 1;
-    let ans = {};
-    const showQ = (k) => {
-      document.querySelectorAll('.quiz-question').forEach((q, i) => q.classList.toggle('hidden', i + 1 !== k));
-      document.getElementById('prevBtn')?.classList.toggle('hidden', k <= 1);
-      document.getElementById('nextBtn')?.classList.toggle('hidden', k >= 5);
-      document.getElementById('submitBtn')?.classList.toggle('hidden', k < 5);
+    const questions = Array.from(quizModal.querySelectorAll('.quiz-question'));
+    const quizError = document.getElementById('quizError');
+    let curQ = 0;
+    const clearQuizError = () => {
+      quizError.textContent = '';
+      questions[curQ].removeAttribute('aria-describedby');
     };
-    document.getElementById('openQuizBtn')?.addEventListener('click', () => {
-      curQ = 1;
-      ans = {};
-      document.querySelectorAll('#riskQuiz input[type="radio"]').forEach((r) => { r.checked = false; });
-      document.getElementById('quizContainer')?.classList.remove('hidden');
-      document.getElementById('quizResults')?.classList.add('hidden');
-      showQ(1);
+    const showQ = (index, moveFocus = true) => {
+      questions.forEach((question, i) => question.classList.toggle('hidden', i !== index));
+      document.getElementById('prevBtn').classList.toggle('hidden', index === 0);
+      document.getElementById('nextBtn').classList.toggle('hidden', index === questions.length - 1);
+      document.getElementById('submitBtn').classList.toggle('hidden', index !== questions.length - 1);
+      if (moveFocus) questions[index].querySelector('legend').focus();
+    };
+    const hasAnswer = () => {
+      if (questions[curQ].querySelector('input:checked')) return true;
+      quizError.textContent = 'Please select an answer.';
+      questions[curQ].setAttribute('aria-describedby', quizError.id);
+      questions[curQ].querySelector('input').focus();
+      return false;
+    };
+    document.getElementById('openQuizBtn').addEventListener('click', () => {
+      clearQuizError();
+      curQ = 0;
+      quizModal.querySelectorAll('input[type="radio"]').forEach((radio) => { radio.checked = false; });
+      document.getElementById('quizContainer').classList.remove('hidden');
+      document.getElementById('quizResults').classList.add('hidden');
+      showQ(curQ, false);
       openModal(quizModal);
     });
-    document.getElementById('closeQuizBtn')?.addEventListener('click', () => closeModal(quizModal));
-    quizModal?.addEventListener('click', (e) => { if (e.target === quizModal) closeModal(quizModal); });
-    document.getElementById('nextBtn')?.addEventListener('click', () => {
-      const sel = document.querySelector(`input[name="q${curQ}"]:checked`);
-      if (!sel) return alert('Please select an answer');
-      ans['q' + curQ] = parseInt(sel.value, 10);
-      curQ++;
-      showQ(curQ);
+    document.getElementById('closeQuizBtn').addEventListener('click', () => quizModal.close());
+    quizModal.addEventListener('change', clearQuizError);
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (hasAnswer()) showQ(++curQ);
     });
-    document.getElementById('prevBtn')?.addEventListener('click', () => {
-      curQ--;
-      showQ(curQ);
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      clearQuizError();
+      showQ(--curQ);
     });
-    document.getElementById('submitBtn')?.addEventListener('click', () => {
-      const sel = document.querySelector('input[name="q5"]:checked');
-      if (!sel) return alert('Please select an answer');
-      ans.q5 = parseInt(sel.value, 10);
-      const total = Object.values(ans).reduce((a, b) => a + b, 0);
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      if (!hasAnswer()) return;
+      const total = Array.from(quizModal.querySelectorAll('input:checked'))
+        .reduce((sum, radio) => sum + Number(radio.value), 0);
       let profile = 'Moderate Investor';
       let desc = 'Balanced growth with moderate risk.';
       let recs = ['Large-cap Stocks (40%)', 'Mid-cap Stocks (20%)', 'Debt Funds (25%)', 'Hybrid Funds (15%)'];
@@ -557,7 +586,7 @@
       profileEl.textContent = profile;
       document.getElementById('profileDescription').textContent = desc;
       document.getElementById('recommendations').innerHTML = recs.map((r) => `<li class="py-1 text-zinc-700">✓ ${r}</li>`).join('');
-      profileEl?.focus();
+      profileEl.focus();
     });
     document.getElementById('quizProfileOpenBtn')?.addEventListener('click', () => {
       alert('Thank you for your interest! Our team will contact you shortly with investment options.');
@@ -585,137 +614,181 @@
       { schemeCode: '100289', name: 'ICICI Prudential Value Discovery Fund', category: 'Equity', nav: 89.12, navDate: '20-02-2026', returns: { '1Y': 18.3, '3Y': 52.1, '5Y': 95.4 } }
     ];
 
+    const tbody = document.getElementById('fundsBody');
+    const viewMode = document.getElementById('viewMode');
+    let searchVersion = 0;
+    const openFundDetails = (fund, trigger) => {
+      trigger.focus({ preventScroll: true });
+      document.getElementById('fundModalTitle').textContent = fund.name;
+      document.getElementById('fundModalNav').textContent =
+        'Latest NAV: ₹ ' + fund.nav.toFixed(2) + ' (' + fund.navDate + ')';
+      openModal(fundModal);
+    };
     const render = () => {
-      const tbody = document.getElementById('fundsBody');
       document.getElementById('fundCount').textContent = currentFunds.length;
-      tbody.innerHTML = currentFunds.map((f) => `
-        <tr class="cursor-pointer" tabindex="0" role="button" data-code="${f.schemeCode}">
-          <td>
-            <div class="font-medium text-zinc-900">${f.name.slice(0, 70)}</div>
-            <div class="text-xs text-zinc-500 tabular-nums">Code: ${f.schemeCode}</div>
-          </td>
-          <td><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-zinc-100 text-zinc-700">${f.category}</span></td>
-          <td class="font-medium tabular-nums">₹ ${f.nav.toFixed(2)}</td>
-          <td class="text-zinc-600 tabular-nums">${f.navDate}</td>
-          <td class="font-medium text-red-accent tabular-nums">${f.returns['1Y'].toFixed(2)}%</td>
-          <td class="font-medium text-red-accent tabular-nums">${f.returns['3Y'].toFixed(2)}%</td>
-          <td class="font-medium text-red-accent tabular-nums">${f.returns['5Y'].toFixed(2)}%</td>
-        </tr>`).join('');
+      const rows = currentFunds.map((fund) => {
+        const row = document.createElement('tr');
+        const heading = document.createElement('th');
+        heading.scope = 'row';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'fund-name font-medium text-zinc-900';
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.setAttribute('aria-controls', fundModal.id);
+        button.textContent = fund.name;
+        row.addEventListener('click', () => openFundDetails(fund, button));
 
-      const openFundDetails = (row) => {
-        const f = currentFunds.find((x) => String(x.schemeCode) === row.dataset.code);
-        if (!f || !fundModal) return;
-        document.getElementById('modalContent').innerHTML = `
-          <h2 id="fundModalTitle" class="font-serif-editorial text-2xl text-zinc-950 mb-2">${f.name}</h2>
-          <p class="text-sm text-zinc-600 mb-5 tabular-nums">Latest NAV: ₹ ${f.nav.toFixed(2)} (${f.navDate})</p>
-          <button type="button" id="advBtn" class="btn-black w-full">Contact Advisor →</button>`;
-        document.getElementById('advBtn')?.addEventListener('click', () => {
-          alert('Thank you for your interest! Our team will contact you shortly.');
-          closeModal(fundModal);
+        const code = document.createElement('div');
+        code.className = 'text-xs text-zinc-500 tabular-nums';
+        code.textContent = 'Code: ' + fund.schemeCode;
+        heading.append(button, code);
+        row.append(heading);
+        const category = document.createElement('span');
+        category.className = 'px-2.5 py-1 rounded-full text-xs font-medium bg-zinc-100 text-zinc-700';
+        category.textContent = fund.category;
+        row.insertCell().append(category);
+        const nav = row.insertCell();
+        nav.className = 'font-medium tabular-nums';
+        nav.textContent = '₹ ' + fund.nav.toFixed(2);
+        const date = row.insertCell();
+        date.className = 'text-zinc-600 tabular-nums';
+        date.textContent = fund.navDate;
+        ['1Y', '3Y', '5Y'].forEach((period) => {
+          const cell = row.insertCell();
+          cell.className = 'font-medium text-red-accent tabular-nums';
+          cell.textContent = fund.returns[period].toFixed(2) + '%';
         });
-        openModal(fundModal);
-      };
-
-      tbody.querySelectorAll('tr[data-code]').forEach((row) => {
-        row.addEventListener('click', () => openFundDetails(row));
-        row.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openFundDetails(row);
-          }
-        });
+        return row;
       });
+      tbody.replaceChildren(...rows);
+      if (!rows.length) {
+        const cell = tbody.insertRow().insertCell();
+        cell.colSpan = 7;
+        cell.textContent = 'No matching mutual funds found.';
+      }
     };
 
-    const showDemo = () => {
-      allFunds = currentFunds = demo;
-      document.getElementById('loadingContainer')?.classList.add('hidden');
-      document.getElementById('tableContainer')?.classList.remove('hidden');
-      document.getElementById('viewMode').textContent = 'Top Funds (Representative Data)';
-      render();
+    const fetchFunds = async (schemes, returns) => {
+      const funds = await Promise.all(schemes.map(async (scheme) => {
+        const response = await fetch(FUND_API + scheme.schemeCode);
+        if (!response.ok) throw new Error('Fund data request failed');
+        const data = await response.json();
+        const latest = data.data?.[0];
+        if (!latest) return null;
+        return {
+          schemeCode: scheme.schemeCode,
+          name: data.meta?.scheme_name || scheme.schemeName,
+          category: 'Mutual Fund',
+          nav: Number(latest.nav),
+          navDate: latest.date,
+          returns
+        };
+      }));
+      return funds.filter(Boolean);
     };
 
-    document.getElementById('closeFundModal')?.addEventListener('click', () => closeModal(fundModal));
-    fundModal?.addEventListener('click', (e) => { if (e.target === fundModal) closeModal(fundModal); });
-    document.getElementById('showTop10Btn')?.addEventListener('click', () => {
-      currentFunds = allFunds.slice(0, 10);
-      document.getElementById('viewMode').textContent = 'Top 10 Funds';
-      render();
+    const initialFunds = (async () => {
+      try {
+        const response = await fetch(MASTER_API);
+        if (!response.ok) throw new Error('Scheme list request failed');
+        allSchemes = await response.json();
+        const picks = allSchemes.filter((scheme) =>
+          POPULAR.some((name) => scheme.schemeName.toUpperCase().includes(name))
+        ).slice(0, 8);
+        allFunds = await fetchFunds(picks, { '1Y': 14.5, '3Y': 41.0, '5Y': 74.0 });
+      } catch {
+        if (!Array.isArray(allSchemes)) allSchemes = [];
+      }
+      if (!allFunds.length) allFunds = demo;
+      document.getElementById('loadingContainer').classList.add('hidden');
+      document.getElementById('tableContainer').classList.remove('hidden');
+      if (!searchVersion) {
+        currentFunds = allFunds;
+        if (allFunds === demo) viewMode.textContent = 'Top Funds (Representative Data)';
+        render();
+      }
+    })();
+
+    document.getElementById('closeFundModal').addEventListener('click', () => fundModal.close());
+    document.getElementById('advBtn').addEventListener('click', () => {
+      alert('Thank you for your interest! Our team will contact you shortly.');
+      fundModal.close();
     });
-    document.querySelectorAll('[data-amc-chip]').forEach((c) => c.addEventListener('click', () => {
-      document.querySelectorAll('[data-amc-chip]').forEach((x) => {
-        x.classList.remove('active');
-        x.setAttribute('aria-pressed', 'false');
+    const amcError = document.getElementById('amcSearchError');
+    const clearSearchError = () => {
+      amcInput.removeAttribute('aria-invalid');
+      amcInput.removeAttribute('aria-errormessage');
+      amcError.textContent = '';
+    };
+    amcInput.addEventListener('input', clearSearchError);
+    const setChip = (selected) => {
+      document.querySelectorAll('[data-amc-chip]').forEach((chip) => {
+        chip.classList.toggle('active', chip === selected);
+        chip.setAttribute('aria-pressed', String(chip === selected));
       });
-      c.classList.add('active');
-      c.setAttribute('aria-pressed', 'true');
-      const m = allFunds.filter((f) => f.name.toUpperCase().includes(c.dataset.amcChip.toUpperCase()));
-      currentFunds = m.length ? m : demo.filter((f) => f.name.toUpperCase().includes(c.dataset.amcChip.toUpperCase()));
-      document.getElementById('viewMode').textContent = `${c.dataset.amcChip} Mutual Funds`;
+    };
+    const selectFunds = async (chip) => {
+      const version = ++searchVersion;
+      clearSearchError();
+      setChip(chip);
+      await initialFunds;
+      if (version !== searchVersion) return;
+      if (chip) {
+        const name = chip.dataset.amcChip;
+        const matches = (fund) => fund.name.toUpperCase().includes(name.toUpperCase());
+        const funds = allFunds.filter(matches);
+        currentFunds = funds.length ? funds : demo.filter(matches);
+        viewMode.textContent = name + ' Mutual Funds';
+        if (allFunds === demo || !funds.length && currentFunds.length) {
+          viewMode.textContent += ' (Representative Data)';
+        }
+      } else {
+        currentFunds = allFunds.slice(0, 10);
+        viewMode.textContent = allFunds === demo ? 'Top 10 Funds (Representative Data)' : 'Top 10 Funds';
+      }
       render();
-    }));
+    };
+    document.getElementById('showTop10Btn').addEventListener('click', () => selectFunds(null));
+    document.querySelectorAll('[data-amc-chip]').forEach((chip) => {
+      chip.addEventListener('click', () => selectFunds(chip));
+    });
 
-    document.getElementById('searchAmcBtn')?.addEventListener('click', async () => {
-      const q = (amcInput?.value || '').trim().toUpperCase();
-      if (!q) return alert('Please enter an AMC name');
-      const local = allFunds.filter((f) => f.name.toUpperCase().includes(q));
+    document.getElementById('amcSearch').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const q = amcInput.value.trim().toUpperCase();
+      if (!q) {
+        amcInput.setAttribute('aria-invalid', 'true');
+        amcInput.setAttribute('aria-errormessage', amcError.id);
+        amcError.textContent = 'Please enter an AMC name.';
+        amcInput.focus();
+        return;
+      }
+      const version = ++searchVersion;
+      setChip(null);
+      clearSearchError();
+      viewMode.textContent = 'Searching for ' + q;
+      await initialFunds;
+      if (version !== searchVersion) return;
+      const local = allFunds.filter((fund) => fund.name.toUpperCase().includes(q));
       if (local.length) {
         currentFunds = local;
-        document.getElementById('viewMode').textContent = `Search: ${q}`;
+        viewMode.textContent = 'Search: ' + q + (allFunds === demo ? ' (Representative Data)' : '');
         render();
         return;
       }
       try {
-        const matches = allSchemes.filter((s) => s.schemeName.toUpperCase().includes(q)).slice(0, 8);
-        const fetched = (await Promise.all(matches.map(async (s) => {
-          const r = await fetch(FUND_API + s.schemeCode);
-          const j = await r.json();
-          const h = j.data || [];
-          if (!h.length) return null;
-          return {
-            schemeCode: s.schemeCode,
-            name: j.meta?.scheme_name || s.schemeName,
-            category: 'Mutual Fund',
-            nav: parseFloat(h[0].nav),
-            navDate: h[0].date,
-            returns: { '1Y': 12.0, '3Y': 36.0, '5Y': 60.0 }
-          };
-        }))).filter(Boolean);
-        allFunds = [...allFunds, ...fetched];
-        currentFunds = fetched.length ? fetched : demo;
-        document.getElementById('viewMode').textContent = `Search: ${q}`;
-        render();
+        const matches = allSchemes.filter((scheme) => scheme.schemeName.toUpperCase().includes(q)).slice(0, 8);
+        const fetched = await fetchFunds(matches, { '1Y': 12.0, '3Y': 36.0, '5Y': 60.0 });
+        if (version !== searchVersion) return;
+        if (fetched.length) allFunds = [...allFunds, ...fetched];
+        currentFunds = fetched;
+        viewMode.textContent = 'Search: ' + q;
       } catch {
-        showDemo();
+        if (version !== searchVersion) return;
+        currentFunds = [];
+        viewMode.textContent = 'Search unavailable. Please try again.';
       }
+      render();
     });
-
-    (async () => {
-      try {
-        const res = await fetch(MASTER_API);
-        allSchemes = await res.json();
-        const picks = allSchemes.filter((s) => POPULAR.some((p) => s.schemeName.toUpperCase().includes(p))).slice(0, 8);
-        const funds = (await Promise.all(picks.map(async (s) => {
-          const r = await fetch(FUND_API + s.schemeCode);
-          const j = await r.json();
-          const h = j.data || [];
-          if (!h.length) return null;
-          return {
-            schemeCode: s.schemeCode,
-            name: j.meta?.scheme_name || s.schemeName,
-            category: 'Mutual Fund',
-            nav: parseFloat(h[0].nav),
-            navDate: h[0].date,
-            returns: { '1Y': 14.5, '3Y': 41.0, '5Y': 74.0 }
-          };
-        }))).filter(Boolean);
-        allFunds = currentFunds = funds.length ? funds : demo;
-        document.getElementById('loadingContainer')?.classList.add('hidden');
-        document.getElementById('tableContainer')?.classList.remove('hidden');
-        render();
-      } catch {
-        showDemo();
-      }
-    })();
   }
 })();

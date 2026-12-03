@@ -14,18 +14,17 @@
 </head>
 <body data-page="calculators">
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <button id="backToTop" class="back-to-top" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 
   <header class="site-header">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="Index.html" class="flex items-center gap-2.5 shrink-0">
-        <img src="assets/images/trimurti-logo.png" alt="Trimurti Capital Broking Private Limited" class="h-10 sm:h-11 w-auto object-contain" />
+        <img src="assets/images/trimurti-logo.png" alt="Trimurti Capital Broking Private Limited home" class="h-10 sm:h-11 w-auto object-contain" />
       </a>
       <nav class="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
         <a href="Index.html" class="nav-link">Home</a>
         <a href="AboutUs.html" class="nav-link">About Us</a>
         <a href="AMC.html" class="nav-link">Mutual Funds</a>
-        <a href="Calculators.html" class="nav-link">Calculators</a>
+        <a href="Calculators.html" aria-current="page" class="nav-link">Calculators</a>
         <a href="Downloads.html" class="nav-link">Downloads</a>
         <a href="FAQs.html" class="nav-link">FAQs</a>
         <div class="relative">
@@ -40,15 +39,15 @@
         <a href="https://trade.trimurticapital.in:3000/#!" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-outline-editorial text-xs py-2 px-4">Login</a>
         <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="btn-black text-xs py-2 px-4">Open Demat</a>
         <button type="button" id="mobileMenuToggle" class="lg:hidden p-2 rounded-lg border border-zinc-200 text-zinc-800" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
-    <div id="mobileDrawer" role="navigation" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-zinc-200 bg-white px-4 py-4 space-y-2">
+    <nav id="mobileDrawer" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-zinc-200 bg-white px-4 py-4 space-y-2">
       <a href="Index.html" class="block py-2 text-sm text-zinc-700">Home</a>
       <a href="AboutUs.html" class="block py-2 text-sm text-zinc-700">About Us</a>
       <a href="AMC.html" class="block py-2 text-sm text-zinc-700">Mutual Funds</a>
-      <a href="Calculators.html" class="block py-2 text-sm font-medium text-zinc-900">Calculators</a>
+      <a href="Calculators.html" aria-current="page" class="block py-2 text-sm font-medium text-zinc-900">Calculators</a>
       <a href="Downloads.html" class="block py-2 text-sm text-zinc-700">Downloads</a>
       <a href="FAQs.html" class="block py-2 text-sm text-zinc-700">FAQs</a>
       <a href="Investor_Charter.html" class="block py-2 text-sm text-zinc-700">Investor Charter</a>
@@ -57,7 +56,7 @@
         <a href="https://trade.trimurticapital.in:3000/#!" target="_blank" rel="noopener noreferrer" class="btn-outline-editorial text-xs flex-1">Login</a>
         <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="btn-black text-xs flex-1">Open Demat</a>
       </div>
-    </div>
+    </nav>
   </header>
 
   <main id="main-content" tabindex="-1">
@@ -85,7 +84,7 @@
               <button type="button" data-calc-type="lumpsum" aria-pressed="true" class="pill-tab active">Lump Sum</button>
               <button type="button" data-calc-type="sip" aria-pressed="false" class="pill-tab">Monthly SIP</button>
             </div>
-            <button type="button" id="openQuizBtn" class="btn-outline-editorial text-xs">Take 5-Step Risk Quiz →</button>
+            <button type="button" id="openQuizBtn" aria-haspopup="dialog" aria-controls="riskQuiz" class="btn-outline-editorial text-xs">Take 5-Step Risk Quiz →</button>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -109,7 +108,7 @@
 
               <div>
                 <div class="flex justify-between text-sm font-medium mb-2">
-                  <label for="return" class="text-zinc-700">Expected Return (p.a.)</label>
+                  <label for="return" class="text-zinc-700">Expected Return (% per year)</label>
                   <span class="text-red-accent font-semibold tabular-nums"><span id="returnValue">12</span>%</span>
                 </div>
                 <input id="return" type="range" min="5" max="25" step="0.5" value="12" class="fin-slider" />
@@ -117,7 +116,7 @@
 
               <div>
                 <div class="flex justify-between text-sm font-medium mb-2">
-                  <label for="years" class="text-zinc-700">Investment Horizon</label>
+                  <label for="years" class="text-zinc-700">Investment Horizon (years)</label>
                   <span class="text-[#0e364a] font-semibold tabular-nums"><span id="yearsValue">10</span> Years</span>
                 </div>
                 <input id="years" type="range" min="1" max="30" step="1" value="10" class="fin-slider" />
@@ -129,25 +128,35 @@
             </div>
 
             <!-- Results & Chart Panel -->
-            <div class="lg:col-span-7 editorial-card p-7 space-y-6">
+            <div class="lg:col-span-7 min-w-0 editorial-card p-7 space-y-6">
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-6 border-b border-zinc-100 tabular-nums">
                 <div>
                   <div class="text-xs text-zinc-500">Maturity Amount</div>
-                  <div id="maturityAmount" class="font-serif-editorial text-2xl sm:text-3xl text-[#0e364a] mt-1"></div>
+                  <div id="maturityAmount" class="calc-result font-serif-editorial text-2xl sm:text-3xl text-[#0e364a] mt-1"></div>
                 </div>
                 <div>
                   <div class="text-xs text-zinc-500">Total Investment</div>
-                  <div id="totalInvestment" class="font-serif-editorial text-2xl sm:text-3xl text-zinc-700 mt-1"></div>
+                  <div id="totalInvestment" class="calc-result font-serif-editorial text-2xl sm:text-3xl text-zinc-700 mt-1"></div>
                 </div>
                 <div>
                   <div class="text-xs text-zinc-500">Estimated Gain</div>
-                  <div id="totalGainHighlight" class="font-serif-editorial text-2xl sm:text-3xl text-red-accent mt-1"></div>
-                  <span id="totalGain" class="hidden"></span>
+                  <div id="totalGainHighlight" class="calc-result font-serif-editorial text-2xl sm:text-3xl text-red-accent mt-1"></div>
                 </div>
               </div>
-              <div class="h-64">
+              <p id="calculatorStatus" class="sr-only" role="status"></p>
+              <div id="chartContainer" class="h-64 hidden">
                 <canvas id="investmentChart" role="img" aria-label="Projected investment growth chart"></canvas>
               </div>
+              <details>
+                <summary class="font-medium text-sm underline underline-offset-4 cursor-pointer">View yearly projection data</summary>
+                <div class="table-shell mt-3">
+                  <table class="fin-table projection-table">
+                    <caption class="sr-only">Projected investment growth by year</caption>
+                    <thead><tr><th scope="col">Year</th><th scope="col">Projected value (₹)</th></tr></thead>
+                    <tbody id="projectionData"></tbody>
+                  </table>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -155,50 +164,51 @@
     </section>
 
     <!-- Risk Profile Quiz Modal -->
-    <div id="riskQuiz" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Investor Risk Profile Quiz">
+    <dialog id="riskQuiz" class="modal-backdrop" aria-labelledby="quizTitle">
       <div class="bg-white max-w-md w-full rounded-2xl border border-zinc-200 p-7 relative shadow-2xl">
         <button type="button" id="closeQuizBtn" class="absolute top-4 right-5 min-w-[32px] min-h-[32px] inline-flex items-center justify-center text-xl text-zinc-600 hover:text-[#0e364a]" aria-label="Close quiz"><span aria-hidden="true">×</span></button>
-        <div class="text-xs font-semibold uppercase tracking-widest text-red-accent mb-3">Risk Profile Assessment</div>
+        <h2 id="quizTitle" tabindex="-1" autofocus class="text-xs font-semibold uppercase tracking-widest text-red-accent mb-3">Risk Profile Assessment</h2>
         <div id="quizContainer">
           <fieldset class="quiz-question space-y-2">
-            <legend class="font-semibold text-[#0e364a] mb-3">1. If your portfolio drops 15% in a month, you would:</legend>
+            <legend tabindex="-1" class="font-semibold text-[#0e364a] mb-3">1. If your portfolio drops 15% in a month, you would:</legend>
             <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 cursor-pointer hover:bg-zinc-50"><input type="radio" name="q1" value="1" /> Sell to prevent further loss</label>
             <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 cursor-pointer hover:bg-zinc-50"><input type="radio" name="q1" value="4" /> Buy more at lower valuations</label>
           </fieldset>
           <fieldset class="quiz-question hidden space-y-2">
-            <legend class="font-semibold text-[#0e364a] mb-3">2. What is your primary investment horizon?</legend>
+            <legend tabindex="-1" class="font-semibold text-[#0e364a] mb-3">2. What is your primary investment horizon?</legend>
             <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 cursor-pointer hover:bg-zinc-50"><input type="radio" name="q2" value="1" /> Less than 1 year</label>
             <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 cursor-pointer hover:bg-zinc-50"><input type="radio" name="q2" value="4" /> 7+ years</label>
           </fieldset>
           <fieldset class="quiz-question hidden space-y-2">
-            <legend class="font-semibold text-[#0e364a] mb-3">3. What is your primary financial goal?</legend>
+            <legend tabindex="-1" class="font-semibold text-[#0e364a] mb-3">3. What is your primary financial goal?</legend>
             <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 cursor-pointer hover:bg-zinc-50"><input type="radio" name="q3" value="1" /> Capital safety &amp; stability</label>
             <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 cursor-pointer hover:bg-zinc-50"><input type="radio" name="q3" value="4" /> Long-term wealth growth</label>
           </fieldset>
           <fieldset class="quiz-question hidden space-y-2">
-            <legend class="font-semibold text-[#0e364a] mb-3">4. Monthly investable surplus:</legend>
+            <legend tabindex="-1" class="font-semibold text-[#0e364a] mb-3">4. Monthly investable surplus:</legend>
             <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 cursor-pointer hover:bg-zinc-50"><input type="radio" name="q4" value="1" /> Under 5%</label>
             <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 cursor-pointer hover:bg-zinc-50"><input type="radio" name="q4" value="4" /> Over 30%</label>
           </fieldset>
           <fieldset class="quiz-question hidden space-y-2">
-            <legend class="font-semibold text-[#0e364a] mb-3">5. Market familiarity:</legend>
+            <legend tabindex="-1" class="font-semibold text-[#0e364a] mb-3">5. Market familiarity:</legend>
             <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 cursor-pointer hover:bg-zinc-50"><input type="radio" name="q5" value="1" /> Beginner</label>
             <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 cursor-pointer hover:bg-zinc-50"><input type="radio" name="q5" value="4" /> Experienced Investor</label>
           </fieldset>
-          <div class="flex justify-between mt-6">
+          <p id="quizError" class="form-status text-sm text-red-accent" role="status"></p>
+          <div class="flex flex-wrap gap-2 justify-between mt-6">
             <button type="button" id="prevBtn" class="btn-outline-editorial text-xs hidden">Previous</button>
             <button type="button" id="nextBtn" class="btn-black text-xs ml-auto">Next →</button>
             <button type="button" id="submitBtn" class="btn-red text-xs hidden ml-auto">See Results</button>
           </div>
         </div>
-        <div id="quizResults" class="hidden space-y-3" aria-live="polite">
+        <div id="quizResults" class="hidden space-y-3">
           <h3 id="profileType" tabindex="-1" class="font-serif-editorial text-2xl text-[#0e364a]"></h3>
           <p id="profileDescription" class="text-sm text-zinc-600"></p>
           <ul id="recommendations" class="text-sm pt-2 border-t border-zinc-100"></ul>
           <button type="button" id="quizProfileOpenBtn" class="btn-black w-full mt-2">Open Account →</button>
         </div>
       </div>
-    </div>
+    </dialog>
   </main>
 
   <footer class="site-footer pt-16 pb-10 border-t border-[#1b506b]">
@@ -219,7 +229,7 @@
       </div>
       <div class="grid grid-cols-2 md:grid-cols-12 gap-8 py-12 border-b border-[#1b506b]/80 text-xs">
         <div class="md:col-span-2 space-y-3">
-          <div class="font-semibold text-white uppercase tracking-wider text-[11px]">Platforms</div>
+          <h2 class="font-semibold text-white uppercase tracking-wider text-[11px]">Platforms</h2>
           <div class="flex flex-col gap-2.5">
             <a href="https://trade.trimurticapital.in:3000/#!" target="_blank" rel="noopener noreferrer" class="footer-link">Web Terminal</a>
             <a href="https://trimurti-fe.d1gyyoam48sqzz.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="footer-link">Open Demat</a>
@@ -227,7 +237,7 @@
           </div>
         </div>
         <div class="md:col-span-3 space-y-3">
-          <div class="font-semibold text-white uppercase tracking-wider text-[11px]">Investments</div>
+          <h2 class="font-semibold text-white uppercase tracking-wider text-[11px]">Investments</h2>
           <div class="flex flex-col gap-2.5">
             <a href="AMC.html" class="footer-link">Mutual Funds Explorer</a>
             <a href="Calculators.html" class="footer-link">SIP &amp; Lump Sum Calculators</a>
@@ -235,7 +245,7 @@
           </div>
         </div>
         <div class="md:col-span-3 space-y-3">
-          <div class="font-semibold text-white uppercase tracking-wider text-[11px]">Company</div>
+          <h2 class="font-semibold text-white uppercase tracking-wider text-[11px]">Company</h2>
           <div class="flex flex-col gap-2.5">
             <a href="AboutUs.html" class="footer-link">About Us</a>
             <a href="KMP.html" class="footer-link">Key Management Personnel</a>
@@ -244,10 +254,10 @@
         </div>
         <div class="col-span-2 md:col-span-4">
           <div class="rounded-2xl border border-[#1b506b] bg-[#092432]/80 p-5 space-y-2.5">
-            <div class="font-semibold text-white uppercase tracking-wider text-[11px]">Regulatory &amp; Compliance</div>
+            <h2 class="font-semibold text-white uppercase tracking-wider text-[11px]">Regulatory &amp; Compliance</h2>
             <p class="text-zinc-400 tabular-nums">SEBI Reg: INZ000312953 • NSE: 90322 • BSE: 6849</p>
             <p class="text-zinc-300">Offices: Vadodara &amp; Khamgaon</p>
-            <a href="#risk" data-open-risk class="inline-flex items-center gap-1.5 text-red-soft underline underline-offset-4 hover:text-white pt-1">Risk Disclosure on Derivatives →</a>
+            <button type="button" data-open-risk aria-haspopup="dialog" aria-controls="riskPopup" class="inline-flex items-center gap-1.5 text-red-soft underline underline-offset-4 hover:text-white pt-1">Risk Disclosure on Derivatives →</button>
           </div>
         </div>
       </div>
@@ -255,25 +265,28 @@
         <div class="giant-footer-wordmark text-center" aria-hidden="true">TRIMURTI</div>
         <div class="mt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-zinc-300">
           <span>© 2026 Trimurti Capital Broking LLP. All rights reserved.</span>
+          <p>Designed by<!-- --> <a href="https://niftysolutions.co.in" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-6 items-center underline underline-offset-4 hover:text-white">Nifty Solutions</a></p>
           <span>Vadodara &amp; Khamgaon, India</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <div id="riskPopup" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="riskTitle">
+  <button id="backToTop" type="button" class="back-to-top" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
+
+  <dialog id="riskPopup" class="modal-backdrop" aria-labelledby="riskTitle">
     <div class="bg-white max-w-lg w-full rounded-2xl border border-zinc-200 p-7 space-y-4 shadow-2xl">
       <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-accent">
         <span class="star-4pt w-3 h-3" aria-hidden="true"></span> SEBI Mandatory Disclosure
       </div>
-      <h2 id="riskTitle" class="font-serif-editorial text-2xl text-[#0e364a]">Risk Disclosures on Derivatives</h2>
+      <h2 id="riskTitle" tabindex="-1" autofocus class="font-serif-editorial text-2xl text-[#0e364a]">Risk Disclosures on Derivatives</h2>
       <p class="text-sm text-zinc-600 leading-relaxed">9 out of 10 individual traders in equity Futures and Options Segment incurred net losses (SEBI study).</p>
       <div class="flex flex-wrap justify-end gap-2.5 pt-2">
         <button type="button" data-dismiss-risk-today class="btn-outline-editorial text-xs py-2 px-4">Don't show today</button>
         <button type="button" data-close-risk class="btn-black text-xs py-2 px-5">I Understand →</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <script src="main.js" defer></script>
 </body>
